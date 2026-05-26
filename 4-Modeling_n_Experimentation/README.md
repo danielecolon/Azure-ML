@@ -12,11 +12,13 @@ You’ll learn:
 - How modeling fits into the machine learning lifecycle
 - How to create and run training jobs in Azure ML (Studio, SDK, CLI)
 - How to structure experiments and track runs using MLflow
-- Techniques for training models using frameworks like scikit-learn, PyTorch, and TensorFlow
-- How to manage hyperparameters and perform tuning (including AutoML)
 - How to evaluate model performance using key metrics and visualizations
 - Best practices for experiment organization, reproducibility, and collaboration
 - How trained models are registered and prepared for deployment
+<!--
+- Techniques for training models using frameworks like scikit-learn, PyTorch, and TensorFlow
+- How to manage hyperparameters and perform tuning (including AutoML)
+-->
 
 This session is designed to help you move from “I have prepared data” to “I can train, evaluate, and track models effectively in Azure ML.” If you’re ready to bring your data to life and start building real machine learning models, this is your next step.
 
