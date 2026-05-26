@@ -1,0 +1,22 @@
+{
+  "input_data": {
+    "columns": [
+      "SquareFootage",
+      "Bedrooms",
+      "Bathrooms",
+      "ZipCode",
+      "YearBuilt"
+    ],
+    "index": [0],
+    "data": [
+      [
+        1800,
+        2,
+        1.5,
+        75067,
+        1985
+      ]
+    ]
+  },
+  "params": {}
+}

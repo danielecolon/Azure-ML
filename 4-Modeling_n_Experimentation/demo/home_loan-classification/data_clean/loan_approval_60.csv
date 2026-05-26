@@ -1,0 +1,61 @@
+﻿Age,AnnualIncome,CreditScore,EmploymentStatus,YearsEmployed,LoanAmount,LoanPurpose,DebtToIncomeRatio,HomeOwnership,MaritalStatus,State,ZipCode,ExistingCustomer,LoanApproved
+59,25395.00,592,Unemployed,2,61207.00,Medical,0.39,Rent,Single,FL,91987,Yes,No
+34,25634.00,702,Unemployed,1,5371.00,Medical,0.54,Own,Married,NC,42853,Yes,No
+58,29191.00,839,Student,2,43829.00,Education,0.27,Mortgage,Single,PA,80010,Yes,Yes
+23,30132.00,665,Student,2,69340.00,Debt Consolidation,0.55,Mortgage,Widowed,GA,67733,No,No
+49,31253.00,622,Student,2,37780.00,Wedding,0.54,Own,Widowed,GA,23979,Yes,No
+38,31596.00,772,Unemployed,1,5336.00,Medical,0.47,Other,Married,GA,80592,No,Yes
+42,33346.00,820,Unemployed,0,57089.00,Small Business,0.13,Other,Single,IL,80329,Yes,Yes
+41,36598.00,716,Unemployed,0,11522.00,Debt Consolidation,0.23,Other,Widowed,CO,67939,No,Yes
+63,36637.00,585,Retired,0,47437.00,Home Improvement,0.17,Rent,Married,PA,65176,Yes,Yes
+63,36920.00,609,Student,0,47372.00,Debt Consolidation,0.6,Other,Single,MA,81118,No,No
+31,37498.00,591,Unemployed,1,44857.00,Vacation,0.59,Other,Widowed,CA,88385,Yes,No
+27,38942.00,646,Part-time,2,19184.00,Small Business,0.54,Mortgage,Single,IL,85248,Yes,No
+71,42609.00,634,Retired,0,41517.00,Debt Consolidation,0.6,Mortgage,Divorced,MA,76768,No,No
+67,42700.00,717,Part-time,9,68372.00,Wedding,0.32,Mortgage,Divorced,FL,21359,No,No
+68,42848.00,573,Part-time,4,31685.00,Medical,0.35,Mortgage,Single,CA,93136,No,No
+43,44009.00,660,Retired,5,44651.00,Home Improvement,0.44,Mortgage,Single,NY,44664,Yes,Yes
+48,54038.00,671,Self-employed,17,60057.00,Wedding,0.14,Mortgage,Widowed,PA,30052,No,Yes
+57,54120.00,667,Self-employed,5,17026.00,Education,0.28,Other,Divorced,NY,58503,No,No
+48,56200.00,610,Full-time,22,12944.00,Vacation,0.47,Rent,Married,FL,34931,No,Yes
+23,56711.00,623,Full-time,10,37007.00,Vacation,0.39,Own,Married,NY,20350,No,Yes
+55,58322.00,722,Full-time,7,7560.00,Vacation,0.34,Mortgage,Divorced,AZ,64921,Yes,Yes
+32,59815.00,735,Full-time,22,37271.00,Home Improvement,0.41,Other,Divorced,IL,36772,No,Yes
+34,59918.00,617,Self-employed,12,68783.00,Medical,0.1,Other,Single,TX,36794,No,Yes
+42,60614.00,608,Part-time,6,29727.00,Education,0.39,Own,Widowed,TX,51704,No,Yes
+22,62411.00,645,Full-time,28,58008.00,Vacation,0.24,Other,Single,WA,32527,No,Yes
+29,63434.00,562,Part-time,8,58845.00,Small Business,0.55,Other,Single,IL,88696,No,No
+65,64424.00,624,Retired,0,36635.00,Vacation,0.34,Own,Widowed,MA,74332,No,No
+48,68745.00,850,Retired,8,40054.00,Home Improvement,0.18,Mortgage,Divorced,WA,10800,Yes,Yes
+46,70301.00,658,Full-time,16,15589.00,Small Business,0.41,Rent,Married,IL,91830,No,Yes
+69,70743.00,575,Full-time,5,60333.00,Debt Consolidation,0.29,Other,Divorced,NC,11504,Yes,No
+64,79517.00,616,Full-time,8,38466.00,Home Improvement,0.57,Other,Divorced,MA,81643,Yes,Yes
+72,81873.00,723,Full-time,16,48515.00,Debt Consolidation,0.55,Other,Single,NC,69890,Yes,Yes
+61,92400.00,691,Self-employed,19,34871.00,Medical,0.61,Own,Single,AZ,46434,No,Yes
+57,94192.00,732,Self-employed,13,36830.00,Debt Consolidation,0.46,Mortgage,Single,CO,15383,No,Yes
+50,97602.00,535,Full-time,21,11629.00,Small Business,0.21,Own,Married,CA,82641,Yes,Yes
+63,104879.00,633,Full-time,6,58545.00,Wedding,0.45,Other,Divorced,TX,40340,No,No
+61,107700.00,685,Full-time,22,22927.00,Debt Consolidation,0.57,Rent,Divorced,GA,14373,No,Yes
+70,108982.00,675,Full-time,10,61446.00,Auto,0.15,Own,Divorced,CA,62044,Yes,Yes
+62,111436.00,682,Full-time,5,39438.00,Vacation,0.56,Other,Divorced,FL,28131,No,Yes
+61,114004.00,774,Full-time,19,45685.00,Wedding,0.32,Rent,Divorced,IL,20057,Yes,Yes
+28,114097.00,703,Full-time,8,16395.00,Vacation,0.1,Rent,Married,FL,76237,Yes,Yes
+53,114547.00,730,Self-employed,17,51019.00,Auto,0.21,Own,Divorced,FL,32740,Yes,Yes
+51,118920.00,616,Self-employed,7,53351.00,Auto,0.41,Rent,Married,IL,24168,Yes,Yes
+29,119361.00,679,Full-time,11,22322.00,Small Business,0.37,Mortgage,Married,IL,73156,No,Yes
+57,119561.00,614,Full-time,23,56879.00,Medical,0.08,Rent,Widowed,IL,40162,No,Yes
+53,126167.00,850,Self-employed,11,35784.00,Medical,0.2,Own,Married,TX,16057,Yes,Yes
+35,128283.00,740,Self-employed,15,58516.00,Debt Consolidation,0.16,Rent,Divorced,GA,25220,Yes,Yes
+38,129439.00,841,Full-time,25,26178.00,Wedding,0.38,Other,Single,CA,19862,Yes,Yes
+39,130040.00,707,Full-time,11,24769.00,Education,0.29,Own,Married,CA,64377,No,Yes
+49,132030.00,785,Full-time,23,10130.00,Education,0.46,Other,Married,WA,58870,No,Yes
+44,133125.00,543,Self-employed,9,53689.00,Debt Consolidation,0.44,Other,Single,CO,83584,No,No
+24,136838.00,684,Full-time,20,11764.00,Education,0.22,Own,Divorced,GA,73532,Yes,Yes
+25,136906.00,602,Full-time,17,34038.00,Home Improvement,0.47,Mortgage,Widowed,MA,14082,Yes,Yes
+33,136924.00,598,Self-employed,18,41463.00,Home Improvement,0.49,Own,Widowed,WA,46421,Yes,Yes
+55,145741.00,641,Self-employed,21,25730.00,Wedding,0.08,Mortgage,Married,NC,23947,No,Yes
+67,153873.00,638,Full-time,11,25006.00,Wedding,0.12,Rent,Single,AZ,22656,No,Yes
+55,160919.00,612,Full-time,12,59935.00,Auto,0.56,Rent,Widowed,CO,63492,No,Yes
+62,163031.00,758,Full-time,6,32742.00,Wedding,0.26,Other,Divorced,AZ,43065,Yes,Yes
+35,169308.00,583,Full-time,1,57994.00,Auto,0.53,Own,Single,AZ,87580,Yes,Yes
+48,177779.00,741,Full-time,15,20906.00,Wedding,0.15,Other,Divorced,GA,90301,No,Yes

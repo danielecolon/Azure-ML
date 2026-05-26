@@ -1,0 +1,9 @@
+﻿Age,AnnualIncome,CreditScore,EmploymentStatus,YearsEmployed,LoanAmount,LoanPurpose,DebtToIncomeRatio,HomeOwnership,MaritalStatus,State,ZipCode,ExistingCustomer,LoanApproved
+58,100000.10,700,Unemployed,2,61207.00,Medical,0.2,Own,Married,TX,75077,Yes,
+58,80000.00,700,Unemployed,2,61207.00,Medical,0.2,Own,Married,TX,75077,Yes,
+58,60000.00,700,Unemployed,2,61207.00,Medical,0.2,Own,Married,TX,75077,Yes,
+58,40000.00,700,Unemployed,2,61207.00,Medical,0.2,Own,Married,TX,75077,Yes,
+58,100000.00,700,Unemployed,2,61207.00,Medical,0.2,Own,Married,TX,75077,Yes,
+38,31596.00,772,Unemployed,1,5336.00,Medical,0.47,Other,Married,GA,80592,No,Yes
+42,33346.00,820,Unemployed,0,57089.10,Small Business,0.13,Other,Single,IL,80329,Yes,Yes
+41,36598.00,716,Unemployed,0,11522.00,Debt Consolidation,0.23,Other,Widowed,CO,67939,No,Yes

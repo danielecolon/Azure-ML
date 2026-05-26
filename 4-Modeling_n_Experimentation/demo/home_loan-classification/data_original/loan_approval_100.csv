@@ -1,0 +1,101 @@
+﻿ApplicationID,ApplicantID,Age,AnnualIncome,CreditScore,EmploymentStatus,YearsEmployed,LoanAmount,LoanPurpose,DebtToIncomeRatio,HomeOwnership,MaritalStatus,State,ZipCode,ExistingCustomer,LoanApproved
+APP-2026-0001,CUST-770487-001,28,"$114,097",703,Full-time,8,"$16,395",Vacation,0.10,Rent,Married,FL,76237,Yes,Yes
+APP-2026-0002,CUST-688508-002,33,"$136,924",598,Self-employed,18,"$41,463",Home Improvement,0.49,Own,Widowed,WA,46421,Yes,Yes
+APP-2026-0003,CUST-325772-003,69,"$66,312",815,Full-time,13,,Home Improvement,0.47,Rent,Widowed,CA,82357,No,Yes
+APP-2026-0004,CUST-969693-004,61,"$92,400",691,Self-employed,19,"$34,871",Medical,0.61,Own,Single,AZ,46434,No,Yes
+APP-2026-0005,CUST-766563-005,44,"$135,132",616,Full-time,7,,Auto,0.37,Own,Married,GA,59735,No,Yes
+APP-2026-0006,CUST-771088-006,65,"$46,252",682,Part-time,0,"$46,347",Vacation,,Own,Divorced,FL,95909,No,Yes
+APP-2026-0007,CUST-514850-007,62,"$111,436",682,Full-time,5,"$39,438",Vacation,0.56,Other,Divorced,FL,28131,No,Yes
+APP-2026-0008,CUST-195325-008,69,"$70,743",575,Full-time,5,"$60,333",Debt Consolidation,0.29,Other,Divorced,NC,11504,Yes,No
+APP-2026-0009,CUST-814825-009,55,"$145,741",641,Self-employed,21,"$25,730",Wedding,0.08,Mortgage,Married,NC,23947,No,Yes
+APP-2026-0010,CUST-982554-010,61,"$38,035",644,Part-time,,"$74,514",Home Improvement,0.40,Other,Single,CA,57576,No,No
+APP-2026-0011,CUST-351083-011,24,"$62,645",,Full-time,3,"$74,822",Auto,0.15,Other,Married,IL,79163,No,No
+APP-2026-0012,CUST-322086-012,55,"$135,422",660,Self-employed,7,"$53,944",Wedding,,Other,Single,FL,39451,Yes,Yes
+APP-2026-0013,CUST-454508-013,22,"$40,080",686,Part-time,9,"$12,716",Education,0.12,Rent,,CA,77391,Yes,Yes
+APP-2026-0014,CUST-392004-014,63,"$60,339",650,Part-time,2,"$66,953",Education,0.50,Other,,CA,22704,No,No
+APP-2026-0015,CUST-471507-015,48,"$56,200",610,Full-time,22,"$12,944",Vacation,0.47,Rent,Married,FL,34931,No,Yes
+APP-2026-0016,CUST-246991-016,48,"$163,275",703,Full-time,,"$17,833",Home Improvement,0.43,Rent,Single,FL,31798,No,Yes
+APP-2026-0017,CUST-609231-017,51,"$147,130",757,Full-time,29,"$56,173",Medical,0.58,Other,,AZ,82845,No,Yes
+APP-2026-0018,CUST-262316-018,33,"$57,331",,Full-time,19,"$46,104",Home Improvement,0.11,Other,Married,TX,76562,Yes,Yes
+APP-2026-0019,CUST-992697-019,32,"$59,815",735,Full-time,22,"$37,271",Home Improvement,0.41,Other,Divorced,IL,36772,No,Yes
+APP-2026-0020,CUST-350280-020,37,"$120,642",,Full-time,15,"$14,508",Home Improvement,0.33,Rent,Single,NC,37938,No,Yes
+APP-2026-0021,CUST-238890-021,43,"$44,009",660,Retired,5,"$44,651",Home Improvement,0.44,Mortgage,Single,NY,44664,Yes,Yes
+APP-2026-0022,CUST-212235-022,68,"$42,848",573,Part-time,4,"$31,685",Medical,0.35,Mortgage,Single,CA,93136,No,No
+APP-2026-0023,CUST-969634-023,38,"$129,439",841,Full-time,25,"$26,178",Wedding,0.38,Other,Single,CA,19862,Yes,Yes
+APP-2026-0024,CUST-672092-024,23,"$37,087",,Unemployed,0,"$52,795",Home Improvement,0.57,Own,Married,MA,23473,No,No
+APP-2026-0025,CUST-918011-025,56,"$54,632",735,,2,"$26,299",Auto,0.56,Rent,Married,PA,53540,No,Yes
+APP-2026-0026,CUST-941204-026,63,"$44,263",,Retired,4,"$55,140",Home Improvement,0.54,Own,Married,GA,55830,No,Yes
+APP-2026-0027,CUST-960394-027,71,"$42,609",634,Retired,0,"$41,517",Debt Consolidation,0.60,Mortgage,Divorced,MA,76768,No,No
+APP-2026-0028,CUST-812526-028,55,"$49,235",727,Full-time,4,,Home Improvement,0.14,Other,Divorced,PA,51114,No,Yes
+APP-2026-0029,CUST-735656-029,53,"$91,828",767,Full-time,9,"$73,146",Education,0.28,,Divorced,CO,51145,Yes,Yes
+APP-2026-0030,CUST-854717-030,40,"$51,764",621,Part-time,5,"$21,683",Education,0.31,Other,,CO,84593,No,Yes
+APP-2026-0031,CUST-525800-031,56,"$27,957",716,Unemployed,,"$47,237",Wedding,0.32,Own,Widowed,PA,32241,Yes,Yes
+APP-2026-0032,CUST-397571-032,53,"$126,167",850,Self-employed,11,"$35,784",Medical,0.20,Own,Married,TX,16057,Yes,Yes
+APP-2026-0033,CUST-598216-033,,"$32,772",577,Retired,7,"$30,485",Vacation,0.35,Own,Married,MA,10726,Yes,Yes
+APP-2026-0034,CUST-916232-034,48,"$177,779",741,Full-time,15,"$20,906",Wedding,0.15,Other,Divorced,GA,90301,No,Yes
+APP-2026-0035,CUST-970914-035,56,"$83,722",739,Full-time,24,"$37,406",Medical,0.49,,Married,IL,67654,Yes,Yes
+APP-2026-0036,CUST-848206-036,39,"$130,040",707,Full-time,11,"$24,769",Education,0.29,Own,Married,CA,64377,No,Yes
+APP-2026-0037,CUST-446954-037,55,"$58,322",722,Full-time,7,"$7,560",Vacation,0.34,Mortgage,Divorced,AZ,64921,Yes,Yes
+APP-2026-0038,CUST-611945-038,35,"$169,308",583,Full-time,1,"$57,994",Auto,0.53,Own,Single,AZ,87580,Yes,Yes
+APP-2026-0039,CUST-188025-039,62,"$163,031",758,Full-time,6,"$32,742",Wedding,0.26,Other,Divorced,AZ,43065,Yes,Yes
+APP-2026-0040,CUST-593152-040,22,"$51,826",,Self-employed,12,"$10,276",Home Improvement,0.59,Own,Single,CO,29973,Yes,Yes
+APP-2026-0041,CUST-232352-041,51,"$118,920",616,Self-employed,7,"$53,351",Auto,0.41,Rent,Married,IL,24168,Yes,Yes
+APP-2026-0042,CUST-427110-042,57,"$94,192",732,Self-employed,13,"$36,830",Debt Consolidation,0.46,Mortgage,Single,CO,15383,No,Yes
+APP-2026-0043,CUST-658623-043,48,"$54,038",671,Self-employed,17,"$60,057",Wedding,0.14,Mortgage,Widowed,PA,30052,No,Yes
+APP-2026-0044,CUST-284692-044,67,"$42,700",717,Part-time,9,"$68,372",Wedding,0.32,Mortgage,Divorced,FL,21359,No,No
+APP-2026-0045,CUST-572700-045,,"$119,691",642,Self-employed,20,"$69,789",Small Business,0.18,Own,Divorced,IL,54608,No,Yes
+APP-2026-0046,CUST-725113-046,65,"$64,424",624,Retired,0,"$36,635",Vacation,0.34,Own,Widowed,MA,74332,No,No
+APP-2026-0047,CUST-931450-047,22,"$100,090",654,,13,"$53,368",Wedding,0.38,Mortgage,Widowed,PA,82140,No,Yes
+APP-2026-0048,CUST-468900-048,65,"$122,379",696,Full-time,9,"$46,359",Debt Consolidation,0.48,,,FL,73464,No,Yes
+APP-2026-0049,CUST-859782-049,58,"$29,191",839,Student,2,"$43,829",Education,0.27,Mortgage,Single,PA,80010,Yes,Yes
+APP-2026-0050,CUST-387636-050,23,"$30,132",665,Student,2,"$69,340",Debt Consolidation,0.55,Mortgage,Widowed,GA,67733,No,No
+APP-2026-0051,CUST-293319-051,24,"$167,233",717,Full-time,4,"$14,710",Home Improvement,0.16,Mortgage,,FL,25525,No,Yes
+APP-2026-0052,CUST-735770-052,59,"$25,395",592,Unemployed,2,"$61,207",Medical,0.39,Rent,Single,FL,91987,Yes,No
+APP-2026-0053,CUST-377501-053,63,"$104,879",633,Full-time,6,"$58,545",Wedding,0.45,Other,Divorced,TX,40340,No,No
+APP-2026-0054,CUST-841296-054,,"$104,510",,Self-employed,3,"$30,928",Vacation,0.14,Own,Married,IL,28643,Yes,Yes
+APP-2026-0055,CUST-162535-055,31,"$37,498",591,Unemployed,1,"$44,857",Vacation,0.59,Other,Widowed,CA,88385,Yes,No
+APP-2026-0056,CUST-553014-056,68,,850,Full-time,1,"$7,719",Medical,0.39,Own,Widowed,NC,95394,No,Yes
+APP-2026-0057,CUST-391668-057,32,"$26,283",773,Student,,"$58,523",Small Business,0.25,Rent,Married,WA,63955,No,Yes
+APP-2026-0058,CUST-402218-058,63,"$36,920",609,Student,0,"$47,372",Debt Consolidation,0.60,Other,Single,MA,81118,No,No
+APP-2026-0059,CUST-533321-059,24,"$136,838",684,Full-time,20,"$11,764",Education,0.22,Own,Divorced,GA,73532,Yes,Yes
+APP-2026-0060,CUST-130271-060,61,"$76,365",738,Self-employed,,"$58,476",Debt Consolidation,0.20,Rent,Widowed,CA,94896,Yes,Yes
+APP-2026-0061,CUST-622584-061,66,"$113,676",800,,14,"$36,946",Wedding,0.38,Other,Married,CO,76616,Yes,Yes
+APP-2026-0062,CUST-173201-062,38,"$31,596",772,Unemployed,1,"$5,336",Medical,0.47,Other,Married,GA,80592,No,Yes
+APP-2026-0063,CUST-461888-063,42,"$60,614",608,Part-time,6,"$29,727",Education,0.39,Own,Widowed,TX,51704,No,Yes
+APP-2026-0064,CUST-839485-064,72,"$81,873",723,Full-time,16,"$48,515",Debt Consolidation,0.55,Other,Single,NC,69890,Yes,Yes
+APP-2026-0065,CUST-857537-065,30,"$82,464",459,Full-time,3,"$49,375",Vacation,0.43,Mortgage,,WA,92155,No,No
+APP-2026-0066,CUST-667296-066,23,"$75,771",,Self-employed,21,,Debt Consolidation,0.31,Rent,Single,GA,31805,No,Yes
+APP-2026-0067,CUST-130353-067,23,"$56,711",623,Full-time,10,"$37,007",Vacation,0.39,Own,Married,NY,20350,No,Yes
+APP-2026-0068,CUST-749813-068,64,"$79,517",616,Full-time,8,"$38,466",Home Improvement,0.57,Other,Divorced,MA,81643,Yes,Yes
+APP-2026-0069,CUST-177449-069,49,"$31,253",622,Student,2,"$37,780",Wedding,0.54,Own,Widowed,GA,23979,Yes,No
+APP-2026-0070,CUST-499889-070,57,"$119,561",614,Full-time,23,"$56,879",Medical,0.08,Rent,Widowed,IL,40162,No,Yes
+APP-2026-0071,CUST-329642-071,61,"$107,700",685,Full-time,22,"$22,927",Debt Consolidation,0.57,Rent,Divorced,GA,14373,No,Yes
+APP-2026-0072,CUST-867934-072,29,"$119,361",679,Full-time,11,"$22,322",Small Business,0.37,Mortgage,Married,IL,73156,No,Yes
+APP-2026-0073,CUST-882824-073,42,"$33,346",820,Unemployed,0,"$57,089",Small Business,0.13,Other,Single,IL,80329,Yes,Yes
+APP-2026-0074,CUST-576877-074,44,"$133,125",543,Self-employed,9,"$53,689",Debt Consolidation,0.44,Other,Single,CO,83584,No,No
+APP-2026-0075,CUST-739717-075,35,"$128,283",740,Self-employed,15,"$58,516",Debt Consolidation,0.16,Rent,Divorced,GA,25220,Yes,Yes
+APP-2026-0076,CUST-346205-076,55,"$160,919",612,Full-time,12,"$59,935",Auto,0.56,Rent,Widowed,CO,63492,No,Yes
+APP-2026-0077,CUST-134305-077,65,"$158,230",839,Full-time,15,"$18,022",Small Business,,Mortgage,Single,AZ,46160,Yes,Yes
+APP-2026-0078,CUST-228093-078,50,"$97,602",535,Full-time,21,"$11,629",Small Business,0.21,Own,Married,CA,82641,Yes,Yes
+APP-2026-0079,CUST-714867-079,34,"$25,634",702,Unemployed,1,"$5,371",Medical,0.54,Own,Married,NC,42853,Yes,No
+APP-2026-0080,CUST-215266-080,63,"$36,637",585,Retired,0,"$47,437",Home Improvement,0.17,Rent,Married,PA,65176,Yes,Yes
+APP-2026-0081,CUST-881886-081,25,"$136,906",602,Full-time,17,"$34,038",Home Improvement,0.47,Mortgage,Widowed,MA,14082,Yes,Yes
+APP-2026-0082,CUST-602248-082,46,"$70,301",658,Full-time,16,"$15,589",Small Business,0.41,Rent,Married,IL,91830,No,Yes
+APP-2026-0083,CUST-499407-083,59,"$54,734",649,Part-time,8,"$19,996",Education,0.31,,Widowed,WA,69441,No,Yes
+APP-2026-0084,CUST-536196-084,67,"$153,873",638,Full-time,11,"$25,006",Wedding,0.12,Rent,Single,AZ,22656,No,Yes
+APP-2026-0085,CUST-951201-085,29,"$63,434",562,Part-time,8,"$58,845",Small Business,0.55,Other,Single,IL,88696,No,No
+APP-2026-0086,CUST-468727-086,27,"$38,942",646,Part-time,2,"$19,184",Small Business,0.54,Mortgage,Single,IL,85248,Yes,No
+APP-2026-0087,CUST-946432-087,48,"$68,745",850,Retired,8,"$40,054",Home Improvement,0.18,Mortgage,Divorced,WA,10800,Yes,Yes
+APP-2026-0088,CUST-250210-088,57,"$54,120",667,Self-employed,5,"$17,026",Education,0.28,Other,Divorced,NY,58503,No,No
+APP-2026-0089,CUST-856648-089,41,"$36,598",716,Unemployed,0,"$11,522",Debt Consolidation,0.23,Other,Widowed,CO,67939,No,Yes
+APP-2026-0090,CUST-386436-090,34,"$59,918",617,Self-employed,12,"$68,783",Medical,0.10,Other,Single,TX,36794,No,Yes
+APP-2026-0091,CUST-321494-091,70,"$108,982",675,Full-time,10,"$61,446",Auto,0.15,Own,Divorced,CA,62044,Yes,Yes
+APP-2026-0092,CUST-557409-092,22,"$62,411",645,Full-time,28,"$58,008",Vacation,0.24,Other,Single,WA,32527,No,Yes
+APP-2026-0093,CUST-972442-093,65,"$33,775",715,Retired,6,"$57,487",Debt Consolidation,0.29,,Divorced,FL,53655,Yes,Yes
+APP-2026-0094,CUST-180089-094,53,"$114,547",730,Self-employed,17,"$51,019",Auto,0.21,Own,Divorced,FL,32740,Yes,Yes
+APP-2026-0095,CUST-897143-095,69,"$68,218",614,Self-employed,25,"$63,838",Small Business,0.55,Mortgage,,GA,18950,No,Yes
+APP-2026-0096,CUST-563688-096,61,"$114,004",774,Full-time,19,"$45,685",Wedding,0.32,Rent,Divorced,IL,20057,Yes,Yes
+APP-2026-0097,CUST-744883-097,59,"$55,324",538,Part-time,9,"$10,376",Wedding,0.57,,Divorced,CO,72341,Yes,No
+APP-2026-0098,CUST-164879-098,49,"$132,030",785,Full-time,23,"$10,130",Education,0.46,Other,Married,WA,58870,No,Yes
+APP-2026-0099,CUST-506235-099,47,"$40,246",,Unemployed,0,"$13,639",Small Business,0.13,,,IL,96057,Yes,Yes
+APP-2026-0100,CUST-449555-100,26,"$34,268",634,Part-time,5,"$56,374",Auto,,Rent,Divorced,NC,59372,No,No
