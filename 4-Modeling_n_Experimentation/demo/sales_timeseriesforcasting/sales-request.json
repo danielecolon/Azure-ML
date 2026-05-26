@@ -1,0 +1,30 @@
+{
+  "input_data": {
+    "columns": [
+      "Date",
+      "DayOfWeek",
+      "Month",
+      "Region",
+      "Promotion",
+      "Holiday",
+      "Weather",
+      "WebsiteVisits",
+      "UnitsSold"
+    ],
+    "index": [0],
+    "data": [
+      [
+        "2026-02-20",
+        "Friday",
+        "February",
+        "North",
+        "0",
+        "0",
+        "Sunny",
+        1301,
+        null
+      ]
+    ]
+  },
+  "params": {}
+}
