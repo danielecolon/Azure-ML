@@ -12,10 +12,7 @@ You’ll learn:
 - How deployment fits into the machine learning lifecycle
 - Options for deploying models in Azure ML (real-time endpoints, batch endpoints)
 - How to create and manage online endpoints using the Studio UI, SDK, and CLI
-- How to package models with environments, scoring scripts, and dependencies
 - Techniques for scaling, versioning, and updating deployments (blue/green strategies)
-- How to monitor model performance, logs, and resource usage
-- Best practices for reliability, cost optimization, and governance
 - How to integrate deployed models into applications and workflows
 
 This session is designed to help you move from “I have a trained model” to “I can deploy and operate it in production with confidence.” If you’re ready to deliver real value from your machine learning solutions and ensure they perform reliably at scale, this is your next step.
