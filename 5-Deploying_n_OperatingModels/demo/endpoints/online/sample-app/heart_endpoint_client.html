@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heart Classifier Endpoint Tester</title>
+  <style>
+    :root {
+      --bg1: #0f172a;
+      --bg2: #1e293b;
+      --card: rgba(255, 255, 255, 0.94);
+      --accent: #2563eb;
+      --accent2: #06b6d4;
+      --text: #0f172a;
+      --muted: #64748b;
+      --good: #16a34a;
+      --bad: #dc2626;
+      --warning: #f59e0b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(6, 182, 212, 0.35), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.35), transparent 35%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      color: var(--text);
+      padding: 32px;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      color: white;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      max-width: 760px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e0f2fe;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.25);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 20px 24px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(6, 182, 212, 0.12));
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h2 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+    }
+
+    .card-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card-body {
+      padding: 24px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      background: white;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid rgba(37, 99, 235, 0.15);
+      border-color: var(--accent);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: white;
+    }
+
+    .secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .danger {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .result-panel {
+      text-align: center;
+      padding: 24px;
+      border-radius: 20px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .result-icon {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      font-size: 2.5rem;
+      background: #e2e8f0;
+    }
+
+    .result-value {
+      font-size: 3.5rem;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      margin: 0;
+    }
+
+    .result-label {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    pre {
+      text-align: left;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #020617;
+      color: #dbeafe;
+      padding: 16px;
+      border-radius: 14px;
+      overflow: auto;
+      max-height: 280px;
+      font-size: 0.86rem;
+    }
+
+    .status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    .status.error {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .status.success {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .hint {
+      margin-top: 16px;
+      border-left: 4px solid var(--warning);
+      background: #fffbeb;
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: #78350f;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 920px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 540px) {
+      body {
+        padding: 18px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <h1>Heart Classifier</h1>
+        <p>Static client-side test page for an Azure Machine Learning managed online endpoint.</p>
+      </div>
+      <div class="badge">Internet → Frontend → Model API</div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>Patient Input</h2>
+          <p>Fill in the values and send them directly to the Azure ML endpoint.</p>
+        </div>
+        <div class="card-body">
+          <div class="form-grid">
+            <div class="full">
+              <label for="apiKey">Endpoint key or token</label>
+              <input id="apiKey" type="password" placeholder="Paste primary key, secondary key, AML token, or Entra ID token" />
+            </div>
+
+            <div class="full">
+              <label for="url">Endpoint URL</label>
+              <input id="url" type="text" value="https://heart-classifier-mlflow-lr5pv.eastus.inference.ml.azure.com/score" />
+            </div>
+
+            <div>
+              <label for="deployment">Deployment</label>
+              <input id="deployment" type="text" value="with-package" />
+            </div>
+
+            <div>
+              <label for="age">Age</label>
+              <input id="age" type="number" value="60" />
+            </div>
+
+            <div>
+              <label for="sex">Sex</label>
+              <select id="sex">
+                <option value="1" selected>1 - Male</option>
+                <option value="0">0 - Female</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="cp">Chest pain type</label>
+              <select id="cp">
+                <option value="0" selected>0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="trestbps">Resting BP</label>
+              <input id="trestbps" type="number" value="170" />
+            </div>
+
+            <div>
+              <label for="chol">Cholesterol</label>
+              <input id="chol" type="number" value="305" />
+            </div>
+
+            <div>
+              <label for="fbs">Fasting blood sugar</label>
+              <select id="fbs">
+                <option value="1" selected>1</option>
+                <option value="0">0</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="restecg">Rest ECG</label>
+              <select id="restecg">
+                <option value="0">0</option>
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="thalach">Max heart rate</label>
+              <input id="thalach" type="number" value="115" />
+            </div>
+
+            <div>
+              <label for="exang">Exercise angina</label>
+              <select id="exang">
+                <option value="1" selected>1 - Yes</option>
+                <option value="0">0 - No</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="oldpeak">Oldpeak</label>
+              <input id="oldpeak" type="number" step="0.1" value="3.5" />
+            </div>
+
+            <div>
+              <label for="slope">Slope</label>
+              <select id="slope">
+                <option value="0" selected>0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="ca">CA</label>
+              <select id="ca">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="thal">Thal</label>
+              <select id="thal">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="primary" id="scoreButton">Score Patient</button>
+            <button class="secondary" id="sampleLowButton">Load Lower-Risk Sample</button>
+            <button class="danger" id="clearButton">Clear Result</button>
+          </div>
+
+          <div id="status" class="status">Ready.</div>
+
+          <div class="hint">
+            For a real production website, do not expose endpoint keys in browser JavaScript. This client-only version is best for demos, labs, or local testing.
+          </div>
+        </div>
+      </div>
+
+      <aside class="card">
+        <div class="card-header">
+          <h2>Prediction Result</h2>
+          <p>Displays the raw endpoint response and a simple interpretation.</p>
+        </div>
+        <div class="card-body">
+          <div class="result-panel">
+            <div id="resultIcon" class="result-icon">❤️</div>
+            <p id="resultValue" class="result-value">--</p>
+            <p id="resultLabel" class="result-label">No prediction yet</p>
+          </div>
+
+          <h3>Request JSON</h3>
+          <pre id="requestPreview"></pre>
+
+          <h3>Raw Response</h3>
+          <pre id="responsePreview">No response yet.</pre>
+
+          <p class="small">
+            Note: Browser calls may fail if the endpoint does not allow CORS. If that happens, the same request may still work from PowerShell, Python, or Postman.
+          </p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const columns = [
+      "age",
+      "sex",
+      "cp",
+      "trestbps",
+      "chol",
+      "fbs",
+      "restecg",
+      "thalach",
+      "exang",
+      "oldpeak",
+      "slope",
+      "ca",
+      "thal"
+    ];
+
+    const fieldIds = [...columns];
+
+    const highRiskSample = {
+      age: 60,
+      sex: 1,
+      cp: 0,
+      trestbps: 170,
+      chol: 305,
+      fbs: 1,
+      restecg: 1,
+      thalach: 115,
+      exang: 1,
+      oldpeak: 3.5,
+      slope: 0,
+      ca: 3,
+      thal: 3
+    };
+
+    const lowerRiskSample = {
+      age: 42,
+      sex: 0,
+      cp: 2,
+      trestbps: 120,
+      chol: 190,
+      fbs: 0,
+      restecg: 1,
+      thalach: 172,
+      exang: 0,
+      oldpeak: 0.2,
+      slope: 2,
+      ca: 0,
+      thal: 2
+    };
+
+    const statusBox = document.getElementById("status");
+    const requestPreview = document.getElementById("requestPreview");
+    const responsePreview = document.getElementById("responsePreview");
+    const resultValue = document.getElementById("resultValue");
+    const resultLabel = document.getElementById("resultLabel");
+    const resultIcon = document.getElementById("resultIcon");
+    const scoreButton = document.getElementById("scoreButton");
+
+    function getNumber(id) {
+      const value = document.getElementById(id).value;
+      return Number(value);
+    }
+
+    function buildRequestBody() {
+      return {
+        input_data: {
+          columns,
+          index: [0],
+          data: [fieldIds.map(getNumber)]
+        },
+        params: {}
+      };
+    }
+
+    function updateRequestPreview() {
+      requestPreview.textContent = JSON.stringify(buildRequestBody(), null, 2);
+    }
+
+    function setStatus(message, type = "") {
+      statusBox.textContent = message;
+      statusBox.className = `status ${type}`.trim();
+    }
+
+    function extractPrediction(responseJson) {
+      if (Array.isArray(responseJson)) {
+        return responseJson[0];
+      }
+
+      if (responseJson && Array.isArray(responseJson.predictions)) {
+        return responseJson.predictions[0];
+      }
+
+      if (responseJson && Array.isArray(responseJson.result)) {
+        return responseJson.result[0];
+      }
+
+      if (responseJson && typeof responseJson === "object") {
+        const values = Object.values(responseJson);
+        const firstArray = values.find(Array.isArray);
+        if (firstArray) return firstArray[0];
+      }
+
+      return responseJson;
+    }
+
+    function renderPrediction(prediction) {
+      resultValue.textContent = String(prediction);
+
+      if (Number(prediction) === 1) {
+        resultIcon.textContent = "⚠️";
+        resultLabel.textContent = "Prediction: 1";
+        resultIcon.style.background = "#fee2e2";
+      } else if (Number(prediction) === 0) {
+        resultIcon.textContent = "✅";
+        resultLabel.textContent = "Prediction: 0";
+        resultIcon.style.background = "#dcfce7";
+      } else {
+        resultIcon.textContent = "📊";
+        resultLabel.textContent = "Prediction returned";
+        resultIcon.style.background = "#e2e8f0";
+      }
+    }
+
+    function loadSample(sample) {
+      Object.entries(sample).forEach(([key, value]) => {
+        document.getElementById(key).value = value;
+      });
+      updateRequestPreview();
+    }
+
+    async function scorePatient() {
+      const apiKey = document.getElementById("apiKey").value.trim();
+      const url = document.getElementById("url").value.trim();
+      const deployment = document.getElementById("deployment").value.trim();
+      const requestBody = buildRequestBody();
+
+      if (!apiKey) {
+        setStatus("Please paste an endpoint key or token before scoring.", "error");
+        return;
+      }
+
+      if (!url) {
+        setStatus("Please provide the endpoint URL.", "error");
+        return;
+      }
+
+      scoreButton.disabled = true;
+      setStatus("Scoring endpoint...", "");
+      responsePreview.textContent = "Waiting for response...";
+
+      const requestHeaders = new Headers({
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + apiKey
+      });
+
+      if (deployment) {
+        requestHeaders.append("azureml-model-deployment", deployment);
+      }
+
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          body: JSON.stringify(requestBody),
+          headers: requestHeaders
+        });
+
+        const responseText = await response.text();
+        let responseJson;
+
+        try {
+          responseJson = JSON.parse(responseText);
+        } catch {
+          responseJson = responseText;
+        }
+
+        responsePreview.textContent = typeof responseJson === "string"
+          ? responseJson
+          : JSON.stringify(responseJson, null, 2);
+
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}: ${responseText}`);
+        }
+
+        const prediction = extractPrediction(responseJson);
+        renderPrediction(prediction);
+        setStatus("Scoring complete.", "success");
+      } catch (error) {
+        console.error(error);
+        setStatus(error.message, "error");
+        responsePreview.textContent = error.stack || error.message;
+      } finally {
+        scoreButton.disabled = false;
+      }
+    }
+
+    document.getElementById("scoreButton").addEventListener("click", scorePatient);
+    document.getElementById("sampleLowButton").addEventListener("click", () => loadSample(lowerRiskSample));
+    document.getElementById("clearButton").addEventListener("click", () => {
+      responsePreview.textContent = "No response yet.";
+      resultValue.textContent = "--";
+      resultLabel.textContent = "No prediction yet";
+      resultIcon.textContent = "❤️";
+      resultIcon.style.background = "#e2e8f0";
+      setStatus("Ready.", "");
+    });
+
+    fieldIds.forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateRequestPreview);
+      document.getElementById(id).addEventListener("change", updateRequestPreview);
+    });
+
+    loadSample(highRiskSample);
+  </script>
+</body>
+</html>
