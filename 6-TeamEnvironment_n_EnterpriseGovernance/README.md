@@ -1,4 +1,4 @@
-# Azure Machine Learning Step 5: ETL & Datasets
+# Azure Machine Learning Step 6: Team Environment & Enterprise Governance
 Learn how to use one of the most powerful tools for working with Azure
 
 ![Azure ML 6](ML_6.png)
