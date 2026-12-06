@@ -1,6 +1,6 @@
 param (
     [string]$randomString,
-    [string]$SubscriptionId,
+    [string]$SubscriptionId
 )
 
 if (-not $randomString) {
