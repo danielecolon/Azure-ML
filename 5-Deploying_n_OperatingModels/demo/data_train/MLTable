@@ -1,0 +1,14 @@
+$schema: https://azuremlschemas.azureedge.net/latest/MLTable.schema.json
+
+# Loan approval training data (copied from Step 4: home_loan-classification/data_clean)
+type: mltable
+
+paths:
+  - file: ./loan_approval_60.csv
+
+transformations:
+  - read_delimited:
+      delimiter: ","
+      encoding: utf8
+      empty_as_string: false
+      header: from_first_file

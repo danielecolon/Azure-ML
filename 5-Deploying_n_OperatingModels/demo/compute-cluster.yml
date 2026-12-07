@@ -1,4 +1,4 @@
-$schema: https://azuremlschemas.azureedge.net/latest/amlCompute.schema.json
+﻿$schema: https://azuremlschemas.azureedge.net/latest/amlCompute.schema.json
 name: compute-1000-cluster
 type: amlcompute
 size: Standard_DS11_v2
