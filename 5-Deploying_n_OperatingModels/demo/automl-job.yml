@@ -1,7 +1,7 @@
 ﻿$schema: https://azuremlschemas.azureedge.net/latest/autoMLJob.schema.json
 type: automl
 task: classification
-name: automl-classification-1000-v2
+name: automl-classification-1000
 experiment_name: loan-approval-automl
 description: AutoML classification job - predict LoanApproved
 compute: azureml:compute-1000-cluster
@@ -17,7 +17,7 @@ training_data:
 limits:
   timeout_minutes: 60
   trial_timeout_minutes: 20
-  max_trials: 24
+  max_trials: 6
   max_concurrent_trials: 3
   enable_early_termination: true
 

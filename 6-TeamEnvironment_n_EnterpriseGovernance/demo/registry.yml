@@ -1,0 +1,9 @@
+﻿$schema: https://azuremlschemas.azureedge.net/latest/registry.schema.json
+name: reg-ml-1000
+location: eastus
+description: Shared assets for all Azure ML workspaces of project azureml-1000
+tags:
+  env: shared
+  dateCreated: "20261206"
+replication_locations:
+  - location: eastus

@@ -1,0 +1,40 @@
+{
+  "input_data": {
+    "columns": [
+      "Age",
+      "AnnualIncome",
+      "CreditScore",
+      "EmploymentStatus",
+      "YearsEmployed",
+      "LoanAmount",
+      "LoanPurpose",
+      "DebtToIncomeRatio",
+      "HomeOwnership",
+      "MaritalStatus",
+      "State",
+      "ZipCode",
+      "ExistingCustomer"
+    ],
+    "index": [
+      0
+    ],
+    "data": [
+      [
+        42,
+        85000,
+        720,
+        "Full-time",
+        8,
+        25000,
+        "Debt Consolidation",
+        0.28,
+        "Mortgage",
+        "Married",
+        "TX",
+        75077,
+        true
+      ]
+    ]
+  },
+  "params": {}
+}

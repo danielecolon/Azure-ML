@@ -1,0 +1,81 @@
+# SAMPLE GitHub Actions workflow: promote a model from DEV to PROD through the registry.
+# Re-uses the demo scripts, so the pipeline does exactly what you ran by hand.
+#
+# To use it:
+#   1. Copy this file to .github/workflows/promote-model.yml in the repository root.
+#   2. Create an Entra ID app registration (or user-assigned identity) with a federated credential for this repo.
+#      Put its service principal in BOTH persona groups - it shares from DEV (DataScientist) and deploys to PROD (MLOps):
+#        .\assign-aml-roles.ps1 <n> -Persona DataScientist
+#        .\assign-aml-roles.ps1 <n> -Persona MLOps
+#        az ad group member add --group grp-azureml-<n>-datascientist --member-id <service principal object id>
+#        az ad group member add --group grp-azureml-<n>-mlops         --member-id <service principal object id>
+#   3. Add repository secrets AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID.
+#   4. Add a "production" environment with required reviewers - that is the human approval gate.
+#
+# Run it from the Actions tab: "Promote model" > Run workflow.
+
+name: Promote model
+
+on:
+  workflow_dispatch:
+    inputs:
+      randomString:
+        description: "Project number (rg-azureml-<n>)"
+        required: true
+        default: "1000"
+      modelVersion:
+        description: "DEV workspace model version to promote (blank = latest)"
+        required: false
+
+permissions:
+  id-token: write   # OIDC login - no secrets/passwords stored
+  contents: read
+
+env:
+  DEMO_FOLDER: 6-TeamEnvironment_n_EnterpriseGovernance/demo
+
+jobs:
+  share:
+    name: Share model to registry
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Install Azure ML CLI extension
+        run: az extension add --name ml --yes
+
+      - name: Share model to registry
+        shell: pwsh
+        working-directory: ${{ env.DEMO_FOLDER }}
+        run: |
+          $ShareArgs = @{ randomString = "${{ inputs.randomString }}"; SkipData = $true }
+          if ("${{ inputs.modelVersion }}") { $ShareArgs.ModelVersion = "${{ inputs.modelVersion }}" }
+          ./share-aml-assets.ps1 @ShareArgs
+
+  deploy:
+    name: Deploy to PROD
+    needs: share
+    runs-on: ubuntu-latest
+    environment: production   # waits here for approval
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Install Azure ML CLI extension
+        run: az extension add --name ml --yes
+
+      - name: Deploy latest registry model to PROD endpoint
+        shell: pwsh
+        working-directory: ${{ env.DEMO_FOLDER }}
+        run: ./create-aml-prod-endpoint.ps1 "${{ inputs.randomString }}"
