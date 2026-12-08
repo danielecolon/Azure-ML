@@ -9,7 +9,7 @@ param(
 ## Builds the DEV (team) environment by re-using the Step 5 scripts:
 ##   workspace -> data asset -> compute cluster -> AutoML job (waits) -> register best model
 ## Skip this if you still have the Step 5 workspace with a registered loan-approval-<n> model.
-## Takes ~30-40 minutes (mostly the AutoML job).
+## Takes ~20-40 minutes (mostly the AutoML job).
 ##
 ## The number is also saved in $suffix in your PowerShell session, so the next scripts can use it:
 ##   .\create-aml-registry.ps1 $suffix

@@ -186,5 +186,5 @@ else {
 # Ask Azure Policy to evaluate now (normally runs every ~24h)
 az policy state trigger-scan --resource-group $ResourceGroup --no-wait
 
-Write-Host "`nGovernance applied. Compliance results appear in 15-30 minutes:" -ForegroundColor Green
+Write-Host "`nGovernance applied. Compliance results appear in 10-30 minutes:" -ForegroundColor Green
 Write-Host "  .\show-aml-governance.ps1 $suffix"

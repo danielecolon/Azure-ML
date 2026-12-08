@@ -39,7 +39,7 @@ Write-Host "Creating Azure ML Registry: $Registry"
 Write-Host "Resource Group: $ResourceGroup"
 Write-Host "Location: $Location"
 Write-Host "YAML File: $YamlPath"
-Write-Host "This usually takes 3-5 minutes..."
+Write-Host "This usually takes 2-5 minutes..."
 
 az ml registry create `
     --file $YamlPath `

@@ -99,12 +99,40 @@ $QueryFile = Join-Path ([System.IO.Path]::GetTempPath()) "aml-cost-query-$suffix
     }
 } | ConvertTo-Json -Depth 6 | Out-File -FilePath $QueryFile -Encoding ascii
 
-$CostJson = az rest --method post `
-    --url "https://management.azure.com$ResourceGroupId/providers/Microsoft.CostManagement/query?api-version=2023-11-01" `
-    --body "@$QueryFile" -o json 2>$null
-Remove-Item $QueryFile -ErrorAction SilentlyContinue
+# Cost Management limits how often it can be queried (429 Too Many Requests) - wait and retry before giving up.
+# The error text goes to a file so the real reason can be shown instead of guessing.
+$ErrorFile = Join-Path ([System.IO.Path]::GetTempPath()) "aml-cost-query-$suffix.err"
+$CostJson = $null
+$CostError = ""
+$MaxTries = 4
+for ($Try = 1; $Try -le $MaxTries; $Try++) {
+    $CostJson = az rest --method post `
+        --url "https://management.azure.com$ResourceGroupId/providers/Microsoft.CostManagement/query?api-version=2023-11-01" `
+        --body "@$QueryFile" -o json 2>$ErrorFile
+    if ($LASTEXITCODE -eq 0) { $CostError = ""; break }
 
-if ($CostJson) {
+    $CostError = Get-Content $ErrorFile -Raw -ErrorAction SilentlyContinue
+    if ($CostError -notmatch "429|Too Many Requests") { break }
+    if ($Try -lt $MaxTries) {
+        $Wait = 15 * $Try
+        Write-Host "Cost Management is busy (429 Too Many Requests) - retrying in $Wait seconds ($Try/$($MaxTries - 1))..."
+        Start-Sleep -Seconds $Wait
+    }
+}
+Remove-Item $QueryFile, $ErrorFile -ErrorAction SilentlyContinue
+
+if ($CostError -match "429|Too Many Requests") {
+    Write-Host "Cost data not available right now: Cost Management is limiting requests (429 Too Many Requests). Run the report again in a few minutes."
+}
+elseif ($CostError -match "AuthorizationFailed|AuthorizationRequired|Forbidden|RBACAccessDenied|does not have authorization") {
+    Write-Host "Cost data not available: you need Cost Management Reader (or Reader) on the subscription or resource group."
+}
+elseif ($CostError) {
+    $Reason = ($CostError -split "`r?`n" | Where-Object { $_ -match "ERROR" } | Select-Object -First 1) -replace '^.*?ERROR:\s*', ''
+    if (-not $Reason) { $Reason = "az rest failed" }
+    Write-Host "Cost data not available: $Reason"
+}
+elseif ($CostJson) {
     $Cost = ($CostJson | ConvertFrom-Json).properties
     if ($Cost.rows.Count -eq 0) {
         Write-Host "No cost data yet."
@@ -116,5 +144,5 @@ if ($CostJson) {
     }
 }
 else {
-    Write-Host "Cost data not available (needs Cost Management Reader on the subscription or resource group)."
+    Write-Host "Cost data not available: Cost Management returned no data."
 }

@@ -259,14 +259,14 @@ Otherwise rebuild it - this runs the Step 5 scripts in order (workspace, data, c
 ```
 It creates a new 4-digit number, prints it at the start and the end, and saves it in `$suffix` for the next scripts. Write it down: in a new terminal, set it again with `$suffix = "<number>"`.
 To rebuild with a number you choose: `.\create-aml-dev-environment.ps1 1234`.
-Takes ~30-40 minutes, mostly the AutoML job (`-MaxTrials 6` by default). Run it before the session.
+Takes ~20-40 minutes, mostly the AutoML job (`-MaxTrials 6` by default). Run it before the session.
 
 ## 2. Shared registry
 
 ```powershell
 .\create-aml-registry.ps1 $suffix
 ```
-Creates registry `reg-ml-XXXX` (~3-5 minutes). A registry is **outside any workspace**: models, data, environments and components shared there can be used by every workspace - DEV, TEST, PROD, other teams - that has access. Azure also creates a managed resource group (`azureml-rg-reg-ml-XXXX_...`) for its storage.
+Creates registry `reg-ml-XXXX` (~2-5 minutes). A registry is **outside any workspace**: models, data, environments and components shared there can be used by every workspace - DEV, TEST, PROD, other teams - that has access. Azure also creates a managed resource group (`azureml-rg-reg-ml-XXXX_...`) for its storage.
 
 ## 3. PROD workspace
 
@@ -342,7 +342,7 @@ Give a specific user or existing group instead, or remove the roles:
 .\apply-aml-governance.ps1 $suffix -AddDeleteLock                     # also lock the PROD workspace
 .\apply-aml-governance.ps1 $suffix -CostCenter cc-4410 -Owner jane@contoso.com
 ```
-Takes about 1-2 minutes.
+Takes about 2-10 minutes: tagging the PROD endpoint and its deployment often needs a few retries while Azure finishes updating them.
 
 1. **Tags** the resource group: `project`, `costCenter` (default: `cc-XXXX`), `owner` (default: you)
 2. **Azure Policy** on the resource group (built-in definitions):
@@ -369,7 +369,7 @@ Takes about 1-2 minutes.
 > az policy remediation create --name fix-project --policy-assignment aml-$suffix-inherit-project -g rg-azureml-$suffix --resource-discovery-mode ReEvaluateCompliance
 > ```
 
-None of these block the Step 1-6 scripts (audit policies only report). Compliance results take **15-30 minutes** to appear.
+None of these block the Step 1-6 scripts (audit policies only report). Compliance results take **10-30 minutes** to appear.
 
 ## 8. FinOps: budget and visibility
 
@@ -397,7 +397,7 @@ Setup steps are in the comments at the top of the file. It is not active until c
 .\remove-aml-governance.ps1 $suffix                                         # PROD endpoint, locks, policy assignments, budget
 .\remove-aml-governance.ps1 $suffix -DeleteResourceGroup -DeleteGroups    # EVERYTHING incl. Steps 1-5 and the Entra ID groups
 ```
-Locks are always removed first, because they block deletes. The registry's managed resource group is removed with the registry.
+Locks are always removed first, because they block deletes. With `-DeleteResourceGroup` the delete runs in the background and takes ~10-15 minutes. The registry's managed resource group is removed with the registry.
 
 ---
 
@@ -413,7 +413,7 @@ Locks are always removed first, because they block deletes. The registry's manag
 .\assign-aml-roles.ps1 $suffix -Persona MLOps
 .\apply-aml-governance.ps1 $suffix -AddDeleteLock
 .\create-aml-budget.ps1 $suffix -ContactEmail you@contoso.com
-.\show-aml-governance.ps1 $suffix            # re-run after 15-30 min for policy compliance
+.\show-aml-governance.ps1 $suffix            # re-run after 10-30 min for policy compliance
 .\remove-aml-governance.ps1 $suffix -DeleteResourceGroup -DeleteGroups
 ```
 
@@ -452,7 +452,7 @@ Locks are always removed first, because they block deletes. The registry's manag
 | `Could not create group` | Your tenant blocks group creation - pass `-Assignee` with an existing user or group |
 | `could not add costCenter=..., project=...` from `apply-aml-governance.ps1` | The resource was busy (e.g. an online endpoint still updating) - re-run the script; it only adds tags that are still missing |
 | Remediation task fails / not started (optional remediation) | The policy's managed identity needs a few minutes to get its role - wait and create it again with a new `--name` |
-| Policy compliance shows nothing | Evaluation takes 15-30 minutes after assignment; `az policy state trigger-scan -g rg-azureml-$suffix` forces a new scan |
+| Policy compliance shows nothing | Evaluation takes 10-30 minutes after assignment; `az policy state trigger-scan -g rg-azureml-$suffix` forces a new scan |
 | PROD deployment denied by policy | The model is from a registry other than `reg-ml-XXXX` - share it to your registry first |
 | Can't delete PROD workspace / resource group | A delete lock exists - `remove-aml-governance.ps1` removes locks first |
 | Batch/online image build fails on `bokeh` | Step 5 issue - the DEV model must be the fixed version from `register-best-automl-model.ps1` (tag `env_fix`) |
