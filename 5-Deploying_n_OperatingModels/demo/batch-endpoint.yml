@@ -1,5 +1,0 @@
-﻿$schema: https://azuremlschemas.azureedge.net/latest/batchEndpoint.schema.json
-name: loan-1000-batch
-description: Batch loan approval endpoint (Azure ML Step 5 demo)
-tags:
-  env: demo

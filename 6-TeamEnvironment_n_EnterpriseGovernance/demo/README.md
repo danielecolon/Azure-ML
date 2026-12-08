@@ -437,7 +437,7 @@ Locks are always removed first, because they block deletes. The registry's manag
 | `remove-aml-governance.ps1` | Cleanup |
 | `sample-loan-request.json` | Request body for the PROD endpoint (same as Step 5) |
 | `cicd\promote-model.yml` | Sample GitHub Actions promotion pipeline |
-| `*.yml` (generated) | Written by the scripts each run - shows the YAML behind each CLI call |
+| `*.yml` (generated) | Written by the scripts each run - shows the YAML behind each CLI call. Not kept in git (`.gitignore`) |
 
 ## Troubleshooting
 

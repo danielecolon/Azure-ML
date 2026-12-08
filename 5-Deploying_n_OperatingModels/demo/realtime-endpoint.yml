@@ -1,6 +1,0 @@
-﻿$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineEndpoint.schema.json
-name: loan-1000-rt
-auth_mode: key
-description: Real-time loan approval endpoint (Azure ML Step 5 demo)
-tags:
-  env: demo

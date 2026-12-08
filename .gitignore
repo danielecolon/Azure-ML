@@ -1,0 +1,17 @@
+# Written by the demo scripts on every run: the YAML behind each az ml command, and batch scoring results.
+# Run the scripts to see them; they are not kept in git.
+
+# Step 5
+5-Deploying_n_OperatingModels/demo/automl-job.yml
+5-Deploying_n_OperatingModels/demo/batch-deployment-*.yml
+5-Deploying_n_OperatingModels/demo/batch-endpoint.yml
+5-Deploying_n_OperatingModels/demo/compute-cluster.yml
+5-Deploying_n_OperatingModels/demo/data-asset.yml
+5-Deploying_n_OperatingModels/demo/realtime-deployment-*.yml
+5-Deploying_n_OperatingModels/demo/realtime-endpoint.yml
+5-Deploying_n_OperatingModels/demo/batch-output/
+
+# Step 6
+6-TeamEnvironment_n_EnterpriseGovernance/demo/prod-deployment-*.yml
+6-TeamEnvironment_n_EnterpriseGovernance/demo/prod-endpoint.yml
+6-TeamEnvironment_n_EnterpriseGovernance/demo/registry.yml

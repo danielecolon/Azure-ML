@@ -1,6 +1,0 @@
-﻿$schema: https://azuremlschemas.azureedge.net/latest/managedOnlineEndpoint.schema.json
-name: loan-1000-prod
-auth_mode: key
-description: PRODUCTION loan approval endpoint - registry models only (Azure ML Step 6 demo)
-tags:
-  env: prod

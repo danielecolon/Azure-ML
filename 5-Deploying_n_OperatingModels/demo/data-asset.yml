@@ -1,6 +1,0 @@
-﻿$schema: https://azuremlschemas.azureedge.net/latest/data.schema.json
-name: data-1000
-version: 1
-type: mltable
-path: F:\ml\Azure-ML\5-Deploying_n_OperatingModels\demo\data_train
-description: MLTable data asset created from local folder
