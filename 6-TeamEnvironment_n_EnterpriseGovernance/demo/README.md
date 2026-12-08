@@ -18,6 +18,191 @@ Everything is done with PowerShell + Azure CLI, using the same naming convention
 
 ---
 
+## What lives where
+
+Each box is **inside** the box around it. Solid arrows show how the model moves from DEV to PROD. Dotted arrows show who can use what.
+Colors show the Azure resource type; the same type always has the same color, in every diagram.
+A workspace's storage account, key vault and monitoring are separate resources in the resource group; they are drawn inside the workspace that uses them.
+
+**Color legend**
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 320}}}%%
+flowchart LR
+  L1["Entra ID"]:::entra ~~~ L2["Subscription"]:::sub ~~~ L3["Resource group"]:::rg ~~~ L4["Azure ML workspace<br/>DEV · PROD · hub · project"]:::ws ~~~ L5["Azure ML registry"]:::reg ~~~ L6["Online endpoint"]:::ep
+  L7["Storage account"]:::st ~~~ L8["Key vault"]:::kv ~~~ L9["App Insights +<br/>Log Analytics"]:::mon ~~~ L10["Container registry"]:::acr ~~~ L11["Assets / settings<br/>not Azure resources"]:::asset
+  classDef entra fill:#ede4fb,stroke:#6b3fa0,color:#000
+  classDef sub fill:#f5f5f5,stroke:#525252,color:#000
+  classDef rg fill:#e8eef5,stroke:#44546a,color:#000
+  classDef ws fill:#d6e6fb,stroke:#1d4ed8,color:#000
+  classDef reg fill:#ffe3c7,stroke:#c2410c,color:#000
+  classDef ep fill:#c7d2fe,stroke:#3730a3,color:#000
+  classDef st fill:#d5f5df,stroke:#15803d,color:#000
+  classDef kv fill:#fdf0b8,stroke:#a16207,color:#000
+  classDef mon fill:#fbd5e6,stroke:#be185d,color:#000
+  classDef acr fill:#cdf3ee,stroke:#0f766e,color:#000
+  classDef asset fill:#ffffff,stroke:#9ca3af,stroke-dasharray:4 3,color:#000
+```
+
+**The whole demo**
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 320}}}%%
+flowchart TB
+  subgraph TENANT["Entra ID tenant"]
+    direction TB
+    GROUPS["Security groups (personas)<br/>grp-azureml-1000-datascientist<br/>grp-azureml-1000-mlops<br/>grp-azureml-1000-viewer"]
+    subgraph SUB["Subscription"]
+      direction LR
+      subgraph RG["Resource group rg-azureml-1000 · tags · Azure Policy · budget"]
+        direction LR
+        subgraph DEV["DEV workspace ws-azureml-1000"]
+          direction TB
+          DEVA["Data asset data-1000<br/>Compute compute-1000-cluster<br/>AutoML job + runs<br/>Model loan-approval-1000"]
+          DEVS["Storage account"]
+          DEVK["Key vault"]
+          DEVM["App Insights + Log Analytics"]
+        end
+        subgraph REG["Registry reg-ml-1000 · SHARED"]
+          direction TB
+          REGA["Model loan-approval v1, v2, ...<br/>Data loan-training-data v1, v2, ...<br/>can also hold environments + components"]
+        end
+        subgraph PROD["PROD workspace ws-azureml-1000-prod · optional delete lock"]
+          direction TB
+          EP["Online endpoint loan-1000-prod<br/>deployment blue"]
+          PRODS["Storage account"]
+          PRODK["Key vault"]
+          PRODM["App Insights + Log Analytics"]
+        end
+        subgraph HUB["Hub hub-azureml-1000 · optional · see hub diagram"]
+          direction TB
+          P1["Project proj-azureml-1000-teama"]
+          P2["Project proj-azureml-1000-teamb"]
+        end
+      end
+      subgraph MRG["Managed resource group azureml-rg-reg-ml-1000_...<br/>created and deleted with the registry"]
+        direction LR
+        MRGS["Storage account"]
+        MRGA["Container registry"]
+      end
+    end
+  end
+
+  DEVA -- "1 share = promote<br/>share-aml-assets.ps1" --> REG
+  REG -- "2 deploy by registry ID<br/>create-aml-prod-endpoint.ps1" --> EP
+  REG -. "read by any workspace whose users<br/>have AzureML Registry User" .-> HUB
+  GROUPS -. "RBAC roles on workspaces,<br/>registry and resource group" .-> RG
+
+  classDef entra fill:#ede4fb,stroke:#6b3fa0,color:#000
+  classDef sub fill:#f5f5f5,stroke:#525252,color:#000
+  classDef rg fill:#e8eef5,stroke:#44546a,color:#000
+  classDef ws fill:#d6e6fb,stroke:#1d4ed8,color:#000
+  classDef reg fill:#ffe3c7,stroke:#c2410c,color:#000
+  classDef ep fill:#c7d2fe,stroke:#3730a3,color:#000
+  classDef st fill:#d5f5df,stroke:#15803d,color:#000
+  classDef kv fill:#fdf0b8,stroke:#a16207,color:#000
+  classDef mon fill:#fbd5e6,stroke:#be185d,color:#000
+  classDef acr fill:#cdf3ee,stroke:#0f766e,color:#000
+  classDef asset fill:#ffffff,stroke:#9ca3af,stroke-dasharray:4 3,color:#000
+
+  class TENANT,GROUPS entra
+  class SUB sub
+  class RG,MRG rg
+  class DEV,PROD,HUB,P1,P2 ws
+  class REG reg
+  class EP ep
+  class DEVS,PRODS,MRGS st
+  class DEVK,PRODK kv
+  class DEVM,PRODM mon
+  class MRGA acr
+  class DEVA,REGA asset
+```
+
+### What the registry shares and what it doesn't
+
+The registry is the **only** thing in this demo that every environment and team uses. Each workspace keeps everything else to itself.
+
+| Item | Lives in | Who can use it |
+|---|---|---|
+| Model `loan-approval`, data `loan-training-data` (versioned, immutable) | Registry `reg-ml-1000` | Any workspace in any resource group or subscription of the tenant, in one of the registry's regions, for users with **AzureML Registry User** |
+| Environments, components | Registry (not used in this demo) | Same as models |
+| Model `loan-approval-1000`, data `data-1000`, jobs, runs | DEV workspace | DEV only. Other workspaces see them only after they are shared to the registry |
+| Compute cluster `compute-1000-cluster` | DEV workspace | DEV only. Compute is never shared through a registry |
+| Endpoint `loan-1000-prod` + deployment `blue` | PROD workspace | Apps that call it with the endpoint key. It points to the registry model; it does **not** copy the DEV model |
+| Storage, key vault, App Insights | Each workspace | That workspace only |
+| Storage, key vault, connections, networking | Hub `hub-azureml-1000` | All projects in that hub (teama, teamb, ...) |
+| Tags, Azure Policy, budget | Resource group | Every resource in the group (policy-inherited tags flow down) |
+| Security groups | Entra ID (outside the subscription) | Given roles on workspaces, the registry and the resource group |
+
+> A registry is **not** a workspace: you can't train or deploy *in* it. It only stores versioned assets that workspaces read from.
+> Hub projects share the hub's **resources**. The registry shares **assets**. A team can use both.
+
+### Inside the hub (optional)
+
+`create-aml-hub.ps1` creates one hub and one project per team. The platform team sets up the hub once. Each team gets a light project that uses the hub's resources instead of creating its own.
+
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 320}}}%%
+flowchart LR
+  subgraph RG2["Resource group rg-azureml-1000"]
+    direction LR
+    subgraph REG2["Registry reg-ml-1000"]
+      REGA2["Model loan-approval<br/>Data loan-training-data"]
+    end
+    subgraph HUB2["Hub hub-azureml-1000 · workspace of kind hub"]
+      direction LR
+      subgraph PB["Project proj-azureml-1000-teamb"]
+        PBA["Team B's own<br/>data · models · jobs · endpoints"]
+      end
+      subgraph PA["Project proj-azureml-1000-teama"]
+        PAA["Team A's own<br/>data · models · jobs · endpoints"]
+      end
+      subgraph SHARED["Set up once, shared by every project"]
+        direction TB
+        HS["Storage account<br/>hubazurestorage..."]
+        HK["Key vault<br/>hubazurekeyvault..."]
+        HC["Connections<br/>none in this demo"]
+        HN["Network settings<br/>public in this demo"]
+      end
+    end
+  end
+
+  REG2 -. "with AzureML<br/>Registry User" .-> PB
+  REG2 -. "with AzureML<br/>Registry User" .-> PA
+  PB -. "uses" .-> SHARED
+  PA -. "uses" .-> SHARED
+
+  classDef entra fill:#ede4fb,stroke:#6b3fa0,color:#000
+  classDef sub fill:#f5f5f5,stroke:#525252,color:#000
+  classDef rg fill:#e8eef5,stroke:#44546a,color:#000
+  classDef ws fill:#d6e6fb,stroke:#1d4ed8,color:#000
+  classDef reg fill:#ffe3c7,stroke:#c2410c,color:#000
+  classDef ep fill:#c7d2fe,stroke:#3730a3,color:#000
+  classDef st fill:#d5f5df,stroke:#15803d,color:#000
+  classDef kv fill:#fdf0b8,stroke:#a16207,color:#000
+  classDef mon fill:#fbd5e6,stroke:#be185d,color:#000
+  classDef acr fill:#cdf3ee,stroke:#0f766e,color:#000
+  classDef asset fill:#ffffff,stroke:#9ca3af,stroke-dasharray:4 3,color:#000
+
+  class RG2 rg
+  class HUB2,PA,PB ws
+  class REG2 reg
+  class HS st
+  class HK kv
+  class SHARED,HC,HN,PAA,PBA,REGA2 asset
+```
+
+| | Hub | Project | Registry |
+|---|---|---|---|
+| What it is | Workspace of kind `hub` | Workspace of kind `project`, linked to one hub | Separate Azure ML resource, not a workspace |
+| Holds | Storage, key vault, connections, network settings | One team's data, models, jobs and endpoints | Versioned models, data, environments and components |
+| Shared with | All its projects | Only that team: by default Team A can't see Team B's assets | Any workspace or project whose users have **AzureML Registry User** |
+| Own storage / key vault | Yes | No: uses the hub's | Yes, in its managed resource group |
+
+Projects in the same hub share **resources**, not **assets**. If Team A wants Team B to use a model, Team A shares it to the registry, the same way DEV promotes to PROD.
+
+---
+
 ## Naming convention (same as Steps 1-5)
 
 Every script takes the same **4-digit number** (`randomString`). The examples use `1000` - replace it with your own.
@@ -41,8 +226,12 @@ Every script takes the same **4-digit number** (`randomString`). The examples us
 ## Prerequisites
 
 - Everything from Step 5 (Azure CLI, PowerShell, `az login`, DSv2 vCPU quota in `eastus`)
-- **Owner** (or Contributor + User Access Administrator + Resource Policy Contributor) on the subscription -
-  needed for role assignments, policy and budgets
+- **Owner** on the subscription (most people running their own subscription already have it).
+  Alternatively Contributor + User Access Administrator + Resource Policy Contributor: Contributor can't create
+  role assignments or policy assignments, which Step 6 does on the demo resource groups. Check with:
+  ```powershell
+  az role assignment list --assignee (az ad signed-in-user show --query id -o tsv) --subscription (az account show --query id -o tsv) --include-inherited --include-groups --query "[].roleDefinitionName" -o tsv
+  ```
 - Permission to create security groups in Entra ID (allowed by default for users), or existing groups/users to pass with `-Assignee`
 - Check you are on the right subscription - every script uses the CLI default:
   ```powershell
