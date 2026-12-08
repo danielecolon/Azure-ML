@@ -19,7 +19,7 @@ name: Promote model
 on:
   workflow_dispatch:
     inputs:
-      randomString:
+      suffix:
         description: "Project number (rg-azureml-<n>)"
         required: true
         default: "1000"
@@ -54,7 +54,7 @@ jobs:
         shell: pwsh
         working-directory: ${{ env.DEMO_FOLDER }}
         run: |
-          $ShareArgs = @{ randomString = "${{ inputs.randomString }}"; SkipData = $true }
+          $ShareArgs = @{ suffix = "${{ inputs.suffix }}"; SkipData = $true }
           if ("${{ inputs.modelVersion }}") { $ShareArgs.ModelVersion = "${{ inputs.modelVersion }}" }
           ./share-aml-assets.ps1 @ShareArgs
 
@@ -78,4 +78,4 @@ jobs:
       - name: Deploy latest registry model to PROD endpoint
         shell: pwsh
         working-directory: ${{ env.DEMO_FOLDER }}
-        run: ./create-aml-prod-endpoint.ps1 "${{ inputs.randomString }}"
+        run: ./create-aml-prod-endpoint.ps1 "${{ inputs.suffix }}"

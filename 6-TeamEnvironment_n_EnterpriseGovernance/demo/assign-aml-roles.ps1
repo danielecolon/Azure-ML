@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     [Parameter(Mandatory = $true)]
     [ValidateSet("DataScientist", "MLOps", "Viewer")]
@@ -23,11 +23,11 @@ param(
 ##
 ## Data Scientists train in DEV and promote models INTO the registry; MLOps deploys FROM the registry to PROD.
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $DevWorkspace = "ws-$Project"
 $ProdWorkspace = "ws-$Project-prod"
-$Registry = "reg-ml-$randomString"   # registry names may not contain "azureml", "azure" or "microsoft"
+$Registry = "reg-ml-$suffix"   # registry names may not contain "azureml", "azure" or "microsoft"
 
 # 1. Resolve the principal (user or group)
 if (-not $Assignee) {

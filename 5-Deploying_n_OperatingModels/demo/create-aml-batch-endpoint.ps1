@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     [string]$ModelName,
     [string]$ModelVersion,
@@ -14,13 +14,13 @@ param(
 ## Creates a BATCH endpoint and deploys the registered MLflow model to it.
 ## Batch deployments run on the compute cluster (scales to 0 when idle), so there is no cost while idle.
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $Workspace = "ws-$Project"
 
-if (-not $ModelName)      { $ModelName      = "loan-approval-$randomString" }
-if (-not $EndpointName)   { $EndpointName   = "loan-$randomString-batch" }
-if (-not $ComputeCluster) { $ComputeCluster = "compute-$randomString-cluster" }
+if (-not $ModelName)      { $ModelName      = "loan-approval-$suffix" }
+if (-not $EndpointName)   { $EndpointName   = "loan-$suffix-batch" }
+if (-not $ComputeCluster) { $ComputeCluster = "compute-$suffix-cluster" }
 
 if (-not $ModelVersion) {
     $ModelVersion = az ml model show `
@@ -31,7 +31,7 @@ if (-not $ModelVersion) {
         --query version -o tsv 2>$null
 
     if ([string]::IsNullOrWhiteSpace($ModelVersion)) {
-        throw "Model '$ModelName' not found. Run .\register-best-automl-model.ps1 $randomString first."
+        throw "Model '$ModelName' not found. Run .\register-best-automl-model.ps1 $suffix first."
     }
 }
 
@@ -122,4 +122,4 @@ az ml batch-endpoint show `
     --query "{name:name, state:provisioning_state, default_deployment:defaults.deployment_name, scoring_uri:scoring_uri}" -o json
 
 Write-Host "Batch endpoint ready. Test it with:" -ForegroundColor Green
-Write-Host "  .\test-aml-batch-endpoint.ps1 $randomString"
+Write-Host "  .\test-aml-batch-endpoint.ps1 $suffix"

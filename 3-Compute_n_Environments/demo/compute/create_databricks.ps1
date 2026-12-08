@@ -1,13 +1,13 @@
 param (
-    [string]$randomString
+    [string]$suffix
 )
 
-if (-not $randomString) {
+if (-not $suffix) {
     Write-Host "Enter the random number of Azure Resource Group name (e.g., rg-azureml-xxxx enter xxxx)" -ForegroundColor Yellow
-    $randomString = Read-Host "randomString"
+    $suffix = Read-Host "suffix"
 }
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $dateCreated = (Get-Date).ToString("yyyyMMdd")
 $Tags = @(
     "env=demo"
@@ -17,7 +17,7 @@ $ResourceGroup = "rg-$Project"
 $LOCATION = "eastus"
 
 az databricks workspace create `
-  --name adb-demo$randomString `
+  --name adb-demo$suffix `
   --resource-group $ResourceGroup `
   --location $LOCATION `
   --sku trial `

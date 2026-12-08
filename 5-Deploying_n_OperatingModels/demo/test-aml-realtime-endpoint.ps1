@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     [string]$EndpointName,
     [string]$RequestFile = ".\sample-loan-request.json",
@@ -13,11 +13,11 @@ param(
 ##   1. Azure CLI  (az ml online-endpoint invoke)
 ##   2. Plain REST (scoring URI + key) - this is how an application would call the model
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $Workspace = "ws-$Project"
 
-if (-not $EndpointName) { $EndpointName = "loan-$randomString-rt" }
+if (-not $EndpointName) { $EndpointName = "loan-$suffix-rt" }
 
 if (-not (Test-Path $RequestFile)) {
     throw "Request file not found: $RequestFile"

@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     [Parameter(Mandatory = $true)]
     [string]$TargetColumnName,
@@ -21,13 +21,13 @@ param(
 ## Submits an AutoML CLASSIFICATION job (same idea as Step 4, but from the CLI)
 ## Prerequisites: create-aml-compute-cluster.ps1 and create-aml-data-asset.ps1
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $Workspace = "ws-$Project"
 
-if (-not $DataAssetName)  { $DataAssetName  = "data-$randomString" }
-if (-not $JobName)        { $JobName        = "automl-classification-$randomString" }
-if (-not $ComputeCluster) { $ComputeCluster = "compute-$randomString-cluster" }
+if (-not $DataAssetName)  { $DataAssetName  = "data-$suffix" }
+if (-not $JobName)        { $JobName        = "automl-classification-$suffix" }
+if (-not $ComputeCluster) { $ComputeCluster = "compute-$suffix-cluster" }
 
 # Concurrent trials cannot exceed the number of nodes in the cluster (max 3 in create-aml-compute-cluster.ps1)
 if ($MaxConcurrentTrials -gt $MaxTrials) { $MaxConcurrentTrials = $MaxTrials }
@@ -35,7 +35,7 @@ if ($MaxConcurrentTrials -gt $MaxTrials) { $MaxConcurrentTrials = $MaxTrials }
 # Job names must be unique in a workspace
 az ml job show --name $JobName --resource-group $ResourceGroup --workspace-name $Workspace -o none 2>$null
 if ($LASTEXITCODE -eq 0) {
-    throw "A job named '$JobName' already exists. Use -JobName to pick a new name (e.g. -JobName automl-classification-$randomString-v2)."
+    throw "A job named '$JobName' already exists. Use -JobName to pick a new name (e.g. -JobName automl-classification-$suffix-v2)."
 }
 
 # Resolve the latest version of the data asset if none was supplied
@@ -48,7 +48,7 @@ if (-not $DataAssetVersion) {
         --query version -o tsv 2>$null
 
     if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($DataAssetVersion)) {
-        throw "Data asset '$DataAssetName' not found. Run .\create-aml-data-asset.ps1 $randomString -DataFolderPath .\data_train first."
+        throw "Data asset '$DataAssetName' not found. Run .\create-aml-data-asset.ps1 $suffix -DataFolderPath .\data_train first."
     }
 }
 

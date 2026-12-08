@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     [string]$EndpointName,
     [string]$BatchDataFolderPath = ".\data_batch",
@@ -17,12 +17,12 @@ param(
 ## 2. Invokes the batch endpoint - this starts a scoring job on the compute cluster
 ## 3. Waits for the job and downloads predictions.csv
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $Workspace = "ws-$Project"
 
-if (-not $EndpointName)       { $EndpointName       = "loan-$randomString-batch" }
-if (-not $InputDataAssetName) { $InputDataAssetName = "loan-batch-input-$randomString" }
+if (-not $EndpointName)       { $EndpointName       = "loan-$suffix-batch" }
+if (-not $InputDataAssetName) { $InputDataAssetName = "loan-batch-input-$suffix" }
 
 # 1. Create the input data asset if it does not exist yet (or a new version with -RefreshInput)
 $InputVersion = az ml data show `

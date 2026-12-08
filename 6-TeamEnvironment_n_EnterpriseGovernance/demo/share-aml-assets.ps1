@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     # Workspace model to promote (default: loan-approval-<n>, latest version)
     [string]$ModelName,
@@ -18,13 +18,13 @@ param(
 ## Shares the model (and the training data it was built from, for lineage/reproducibility).
 ## Every share creates a NEW version in the registry - versions in a registry are immutable.
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $Workspace = "ws-$Project"
-$Registry = "reg-ml-$randomString"   # registry names may not contain "azureml", "azure" or "microsoft"
+$Registry = "reg-ml-$suffix"   # registry names may not contain "azureml", "azure" or "microsoft"
 
-if (-not $ModelName)     { $ModelName     = "loan-approval-$randomString" }
-if (-not $DataAssetName) { $DataAssetName = "data-$randomString" }
+if (-not $ModelName)     { $ModelName     = "loan-approval-$suffix" }
+if (-not $DataAssetName) { $DataAssetName = "data-$suffix" }
 
 function Get-NextRegistryVersion([string]$AssetType, [string]$Name) {
     $Json = az ml $AssetType list --name $Name --registry-name $Registry -o json 2>$null
@@ -53,7 +53,7 @@ Write-Host "Registry: $Registry"
 # 1. Model
 if (-not $ModelVersion) { $ModelVersion = Get-LatestWorkspaceVersion "model" $ModelName }
 if ([string]::IsNullOrWhiteSpace($ModelVersion)) {
-    throw "Model '$ModelName' not found in $Workspace. Run .\create-aml-dev-environment.ps1 $randomString (or Step 5 steps 1-5) first."
+    throw "Model '$ModelName' not found in $Workspace. Run .\create-aml-dev-environment.ps1 $suffix (or Step 5 steps 1-5) first."
 }
 
 $RegistryModelVersion = Get-NextRegistryVersion "model" $RegistryModelName
@@ -102,4 +102,4 @@ az ml data list --registry-name $Registry --query "[].{data:name, latest_version
 
 Write-Host "`nModel promoted: azureml://registries/$Registry/models/$RegistryModelName/versions/$RegistryModelVersion" -ForegroundColor Green
 Write-Host "Deploy it to PROD with:"
-Write-Host "  .\create-aml-prod-endpoint.ps1 $randomString"
+Write-Host "  .\create-aml-prod-endpoint.ps1 $suffix"

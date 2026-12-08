@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     [string]$Environment = "prod",
     [string]$Location = "eastus"
@@ -10,7 +10,7 @@ param(
 ## Teams train in DEV (ws-azureml-<n>) and only promote approved models, through the registry, to PROD.
 ## In a real company PROD usually lives in its own resource group or subscription; one group keeps the demo easy to clean up.
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $Workspace = "ws-$Project-$Environment"
 $dateCreated = (Get-Date).ToString("yyyyMMdd")

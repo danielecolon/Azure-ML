@@ -1,12 +1,12 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString
+    [string]$suffix
 )
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $Workspace = "ws-$Project"
-$ComputeCluster = "compute-$randomString-cluster"
+$ComputeCluster = "compute-$suffix-cluster"
 
 $ComputeYaml = @"
 `$schema: https://azuremlschemas.azureedge.net/latest/amlCompute.schema.json

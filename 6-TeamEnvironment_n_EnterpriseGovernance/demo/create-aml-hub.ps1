@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     [string[]]$Teams = @("teama", "teamb"),
     [string]$Location = "eastus"
@@ -10,7 +10,7 @@ param(
 ## A hub holds the shared, centrally managed resources (storage, key vault, networking, connections, compute quota);
 ## each project is a lightweight, isolated workspace for one team that inherits those settings.
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $Hub = "hub-$Project"
 $dateCreated = (Get-Date).ToString("yyyyMMdd")

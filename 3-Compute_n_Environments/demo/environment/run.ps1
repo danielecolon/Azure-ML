@@ -1,15 +1,15 @@
 param (
-    [string]$randomString,
+    [string]$suffix,
     [string]$SubscriptionId
 )
 
-if (-not $randomString) {
+if (-not $suffix) {
     Write-Host "Enter the random number of Azure Resource Group name (e.g., rg-azureml-xxxx enter xxxx)" -ForegroundColor Yellow
-    $randomString = Read-Host "randomString"
+    $suffix = Read-Host "suffix"
 }
 
-$ResourceGroup = "rg-azureml-$randomString"
-$Workspace = "ws-azureml-$randomString"
+$ResourceGroup = "rg-azureml-$suffix"
+$Workspace = "ws-azureml-$suffix"
 
 az account set --subscription $SubscriptionId
 az configure --defaults group=$ResourceGroup workspace=$Workspace

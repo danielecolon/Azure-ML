@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     # Also delete the whole resource group (workspace, storage, data, models, compute - everything)
     [switch]$DeleteResourceGroup,
@@ -13,11 +13,11 @@ param(
 ## Online endpoints are billed while they exist, so ALWAYS delete them after the demo.
 ## Batch endpoints cost nothing while idle but are removed too to keep the workspace tidy.
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $Workspace = "ws-$Project"
-if (-not $OnlineEndpoint) { $OnlineEndpoint = "loan-$randomString-rt" }
-if (-not $BatchEndpoint)  { $BatchEndpoint  = "loan-$randomString-batch" }
+if (-not $OnlineEndpoint) { $OnlineEndpoint = "loan-$suffix-rt" }
+if (-not $BatchEndpoint)  { $BatchEndpoint  = "loan-$suffix-batch" }
 
 if ($DeleteResourceGroup) {
     Write-Host "Deleting resource group $ResourceGroup (runs in the background)..." -ForegroundColor Yellow
@@ -41,4 +41,4 @@ az ml batch-endpoint delete `
     --yes
 
 Write-Host "Endpoints deleted. The workspace, data, models and compute cluster were kept." -ForegroundColor Green
-Write-Host "To delete everything: .\remove-aml-endpoints.ps1 $randomString -DeleteResourceGroup"
+Write-Host "To delete everything: .\remove-aml-endpoints.ps1 $suffix -DeleteResourceGroup"

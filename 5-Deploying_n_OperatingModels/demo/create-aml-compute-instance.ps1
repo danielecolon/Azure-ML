@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     [string]$Size = "Standard_DS11_v2"
 )
@@ -9,10 +9,10 @@ param(
 ## It is only needed if you want to run the notebooks in .\endpoints from inside Azure ML Studio.
 ## A compute instance is billed while it is running - stop it when you are not using it.
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $Workspace = "ws-$Project"
-$ComputeInstance = "compute-$randomString-instance"
+$ComputeInstance = "compute-$suffix-instance"
 $dateCreated = (Get-Date).ToString("yyyyMMdd")
 $Tags = @(
     "env=demo"

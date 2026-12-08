@@ -1,51 +1,86 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString
+    [string]$suffix
 )
 
 ## One-page report of the team environment and its governance:
 ## workspaces, registry assets, tags, policy compliance, locks, role assignments, budget and month-to-date cost.
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
-$Registry = "reg-ml-$randomString"   # registry names may not contain "azureml", "azure" or "microsoft"
+$Registry = "reg-ml-$suffix"   # registry names may not contain "azureml", "azure" or "microsoft"
 
 $ResourceGroupId = az group show --name $ResourceGroup --query id -o tsv
 if ([string]::IsNullOrWhiteSpace($ResourceGroupId)) { throw "Resource group $ResourceGroup not found." }
 
 function Write-Section([string]$Title) { Write-Host "`n== $Title ==" -ForegroundColor Cyan }
 
+# Short resource path for the tables: everything after ".../providers/<namespace>/", e.g. workspaces/ws-azureml-1234
+function Get-ShortId([string]$Id) { $Id -replace '(?i)^.*?/resourcegroups/[^/]+/providers/[^/]+/', '' }
+
 Write-Section "Workspaces (kind: default / hub / project)"
-az ml workspace list --resource-group $ResourceGroup --query "[].{name:name, kind:kind, env:tags.env, costCenter:tags.costCenter}" -o table
+# "|| '-'" keeps a column even when no workspace has the value (az drops empty columns)
+az ml workspace list --resource-group $ResourceGroup --query "[].{name:name, kind:kind || 'default', env:tags.env || '-', costCenter:tags.costCenter || '-'}" -o table
 
 Write-Section "Registry $Registry - shared assets"
-az ml model list --registry-name $Registry --query "[].{model:name, latest_version:latest_version}" -o table 2>$null
+# az does not return latest_version for registry models - look up each model's versions instead
+$ModelNames = az ml model list --registry-name $Registry --query "[].name" -o tsv 2>$null
+$ModelNames | Where-Object { $_ } | ForEach-Object {
+    $Versions = az ml model list --registry-name $Registry --name $_ --query "[].version" -o tsv 2>$null
+    $Latest = $Versions | Where-Object { $_ } | Sort-Object { [int]$_ } | Select-Object -Last 1
+    [pscustomobject]@{ Model = $_; Latest_version = $Latest }
+} | Format-Table -AutoSize
 az ml data list --registry-name $Registry --query "[].{data:name, latest_version:latest_version}" -o table 2>$null
 
 Write-Section "Resource group tags"
 az group show --name $ResourceGroup --query tags -o json
 
 Write-Section "Tags on resources (costCenter inherited by policy?)"
-az resource list --resource-group $ResourceGroup --query "[].{name:name, type:type, costCenter:tags.costCenter, project:tags.project}" -o table
+az resource list --resource-group $ResourceGroup --query "[].{name:name, costCenter:tags.costCenter || '-', project:tags.project || '-'}" -o table
 
-Write-Section "Policy compliance (evaluated every ~24h; trigger: az policy state trigger-scan -g $ResourceGroup)"
-az policy state summarize `
-    --resource-group $ResourceGroup `
-    --query "policyAssignments[].{assignment:policyAssignmentId, nonCompliantResources:results.nonCompliantResources}" -o table
+Write-Section "Policy compliance - this demo's assignments (evaluated every ~24h; trigger: az policy state trigger-scan -g $ResourceGroup)"
+# Only aml-<suffix>-* assignments: subscription-wide policies (e.g. Defender for Cloud) are left out
+$Summary = az policy state summarize --resource-group $ResourceGroup -o json | ConvertFrom-Json
+$Summary.policyAssignments |
+    Where-Object { $_.policyAssignmentId -match "/aml-$suffix-" } |
+    ForEach-Object {
+        [pscustomobject]@{
+            Assignment            = ($_.policyAssignmentId -split '/')[-1]
+            NonCompliantResources = $_.results.nonCompliantResources
+        }
+    } | Sort-Object Assignment | Format-Table -AutoSize
 
-Write-Section "Non-compliant resources"
-az policy state list `
+Write-Section "Non-compliant resources - this demo's assignments"
+$States = az policy state list `
     --resource-group $ResourceGroup `
     --filter "complianceState eq 'NonCompliant'" `
-    --query "[].{resource:resourceId, policy:policyDefinitionName}" -o table
+    --query "[?starts_with(policyAssignmentName, 'aml-$suffix-')].{resourceId:resourceId, assignment:policyAssignmentName}" -o json | ConvertFrom-Json
+if (-not $States) {
+    Write-Host "None."
+}
+else {
+    $States | ForEach-Object {
+        [pscustomobject]@{ Resource = Get-ShortId $_.resourceId; Assignment = $_.assignment }
+    } | Sort-Object Resource, Assignment -Unique | Format-Table -AutoSize
+}
 
 Write-Section "Locks"
 az lock list --resource-group $ResourceGroup --query "[].{name:name, level:level, notes:notes}" -o table
 
-Write-Section "Role assignments in $ResourceGroup"
-az role assignment list `
-    --resource-group $ResourceGroup `
-    --query "[?principalType!='ServicePrincipal'].{principal:principalName, type:principalType, role:roleDefinitionName, scope:scope}" -o table
+Write-Section "Role assignments in $ResourceGroup (resource group and the resources in it, users and groups)"
+# The personas are assigned on the workspaces and the registry, not on the resource group, so list every scope inside it
+$Roles = az role assignment list --all `
+    --query "[?starts_with(scope, '$ResourceGroupId') && principalType != 'ServicePrincipal'].{principal:principalName, type:principalType, role:roleDefinitionName, scope:scope}" `
+    -o json | ConvertFrom-Json
+if (-not $Roles) {
+    Write-Host "None (run assign-aml-roles.ps1)."
+}
+else {
+    $Roles | ForEach-Object {
+        $Scope = if ($_.scope -eq $ResourceGroupId) { "(resource group)" } else { Get-ShortId $_.scope }
+        [pscustomobject]@{ Principal = $_.principal; Type = $_.type; Role = $_.role; Scope = $Scope }
+    } | Sort-Object Principal, Scope, Role | Format-Table -AutoSize
+}
 
 Write-Section "Budget"
 az rest --method get `
@@ -53,7 +88,7 @@ az rest --method get `
     --query "value[].{name:name, amount:properties.amount, spent:properties.currentSpend.amount, currency:properties.currentSpend.unit}" -o table 2>$null
 
 Write-Section "Month-to-date cost by resource type (Cost Management data lags 8-24h)"
-$QueryFile = Join-Path ([System.IO.Path]::GetTempPath()) "aml-cost-query-$randomString.json"
+$QueryFile = Join-Path ([System.IO.Path]::GetTempPath()) "aml-cost-query-$suffix.json"
 @{
     type      = "ActualCost"
     timeframe = "MonthToDate"

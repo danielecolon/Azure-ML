@@ -1,15 +1,15 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     [string]$DataFolderPath = ".\data"
 )
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $Workspace = "ws-$Project"
 
-$DataAssetName = "data-$randomString"
+$DataAssetName = "data-$suffix"
 
 # Validate data folder exists
 if (-not (Test-Path $DataFolderPath)) {

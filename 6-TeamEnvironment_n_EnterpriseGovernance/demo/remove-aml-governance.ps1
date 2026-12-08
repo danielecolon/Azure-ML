@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     # Delete the whole resource group (workspaces, registry, data, models, endpoints - everything)
     [switch]$DeleteResourceGroup,
@@ -13,10 +13,10 @@ param(
 ## Default: removes the costly / sticky parts (PROD endpoint, locks, policy assignments, budget)
 ## and keeps the workspaces, registry and assets.
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $ProdWorkspace = "ws-$Project-prod"
-$ProdEndpoint = "loan-$randomString-prod"
+$ProdEndpoint = "loan-$suffix-prod"
 $BudgetName = "budget-$Project"
 
 $ResourceGroupId = az group show --name $ResourceGroup --query id -o tsv 2>$null
@@ -47,7 +47,7 @@ if ($ResourceGroupId) {
         $PolicyBase = "https://management.azure.com$ResourceGroupId/providers/Microsoft.Authorization/policyAssignments"
         $Assignments = az rest --method get `
             --url "${PolicyBase}?api-version=2023-04-01&`$filter=atScope()" `
-            --query "value[?starts_with(name, 'aml-$randomString-')].{name:name, principalId:identity.principalId}" -o json | ConvertFrom-Json
+            --query "value[?starts_with(name, 'aml-$suffix-')].{name:name, principalId:identity.principalId}" -o json | ConvertFrom-Json
         foreach ($Assignment in $Assignments) {
             if ($Assignment.principalId) {
                 az role assignment delete --assignee $Assignment.principalId --scope $ResourceGroupId -o none 2>$null
@@ -63,7 +63,7 @@ if ($ResourceGroupId) {
             -o none 2>$null
 
         Write-Host "Done. Workspaces, registry and assets were kept." -ForegroundColor Green
-        Write-Host "To delete everything: .\remove-aml-governance.ps1 $randomString -DeleteResourceGroup -DeleteGroups"
+        Write-Host "To delete everything: .\remove-aml-governance.ps1 $suffix -DeleteResourceGroup -DeleteGroups"
     }
 }
 else {

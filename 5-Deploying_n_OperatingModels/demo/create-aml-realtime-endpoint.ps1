@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     # Used only if the model is not registered yet (calls register-best-automl-model.ps1 for you)
     [string]$ParentJobName,
@@ -27,13 +27,13 @@ param(
 ## MLflow models are "no-code" deployments: no scoring script or environment is needed.
 ## NOTE: an online deployment is billed for every hour it exists - run remove-aml-endpoints.ps1 when finished.
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $Workspace = "ws-$Project"
 
-if (-not $ModelName)     { $ModelName     = "loan-approval-$randomString" }
-if (-not $EndpointName)  { $EndpointName  = "loan-$randomString-rt" }
-if (-not $ParentJobName) { $ParentJobName = "automl-classification-$randomString" }
+if (-not $ModelName)     { $ModelName     = "loan-approval-$suffix" }
+if (-not $EndpointName)  { $EndpointName  = "loan-$suffix-rt" }
+if (-not $ParentJobName) { $ParentJobName = "automl-classification-$suffix" }
 
 function Get-LatestModelVersion {
     az ml model show `
@@ -52,12 +52,12 @@ if (-not $TrafficOnly) {
 
         if ([string]::IsNullOrWhiteSpace($ModelVersion)) {
             Write-Host "Model '$ModelName' is not registered yet. Registering best model from job '$ParentJobName'..." -ForegroundColor Yellow
-            & (Join-Path $PSScriptRoot "register-best-automl-model.ps1") -randomString $randomString -ParentJobName $ParentJobName -ModelName $ModelName
+            & (Join-Path $PSScriptRoot "register-best-automl-model.ps1") -suffix $suffix -ParentJobName $ParentJobName -ModelName $ModelName
             $ModelVersion = Get-LatestModelVersion
         }
 
         if ([string]::IsNullOrWhiteSpace($ModelVersion)) {
-            throw "Model '$ModelName' not found. Run .\register-best-automl-model.ps1 $randomString first."
+            throw "Model '$ModelName' not found. Run .\register-best-automl-model.ps1 $suffix first."
         }
     }
 
@@ -160,4 +160,4 @@ az ml online-endpoint show `
     --query "{name:name, state:provisioning_state, traffic:traffic, scoring_uri:scoring_uri}" -o json
 
 Write-Host "Real-time endpoint ready. Test it with:" -ForegroundColor Green
-Write-Host "  .\test-aml-realtime-endpoint.ps1 $randomString"
+Write-Host "  .\test-aml-realtime-endpoint.ps1 $suffix"

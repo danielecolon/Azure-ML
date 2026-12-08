@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     [string]$Location = "eastus"
 )
@@ -9,9 +9,9 @@ param(
 ## across workspaces, teams and environments (dev -> test -> prod).
 ## Azure also creates a managed resource group for the registry's storage and container registry.
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
-$Registry = "reg-ml-$randomString"   # registry names may not contain "azureml", "azure" or "microsoft"
+$Registry = "reg-ml-$suffix"   # registry names may not contain "azureml", "azure" or "microsoft"
 $dateCreated = (Get-Date).ToString("yyyyMMdd")
 
 az ml registry show --name $Registry --resource-group $ResourceGroup -o none 2>$null

@@ -1,5 +1,5 @@
 param(
-    [string]$randomString = (-join ((0..9) | Get-Random -Count 4))
+    [string]$suffix = (-join ((0..9) | Get-Random -Count 4))
 )
 
 ## Install / Update Azure ML Extension (Only need to do this once.  No harm in doing this more than once.)
@@ -12,7 +12,7 @@ az provider register --namespace Microsoft.ContainerRegistry
 az provider register --namespace Microsoft.Storage
 az provider register --namespace Microsoft.KeyVault
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $Location = "eastus"
 $dateCreated = (Get-Date).ToString("yyyyMMdd")
 $Tags = @(

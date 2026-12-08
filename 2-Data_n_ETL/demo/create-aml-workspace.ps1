@@ -8,8 +8,8 @@ az provider register --namespace Microsoft.ContainerRegistry
 az provider register --namespace Microsoft.Storage
 az provider register --namespace Microsoft.KeyVault
 
-$randomString = -join ((0..9) | Get-Random -Count 4)
-$Project = "azureml-$randomString"
+$suffix = -join ((0..9) | Get-Random -Count 4)
+$Project = "azureml-$suffix"
 $Location = "eastus"
 $dateCreated = (Get-Date).ToString("yyyyMMdd")
 $Tags = @(

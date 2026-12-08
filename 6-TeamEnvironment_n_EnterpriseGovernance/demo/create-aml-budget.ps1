@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     [Parameter(Mandatory = $true)]
     [string[]]$ContactEmail,
@@ -12,7 +12,7 @@ param(
 ## 50%, 80% and 100% of actual spend, and when the FORECAST goes over 100%.
 ## A budget only alerts - it never stops resources.
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $BudgetName = "budget-$Project"
 

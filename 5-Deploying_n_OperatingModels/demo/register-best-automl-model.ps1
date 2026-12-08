@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     [string]$ParentJobName,
     [string]$ModelName,
@@ -12,12 +12,12 @@ param(
 ## Registers the BEST model produced by the AutoML job as an MLflow model in the workspace model registry.
 ## The registered model is what the real-time and batch endpoints deploy.
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $Workspace = "ws-$Project"
 
-if (-not $ParentJobName) { $ParentJobName = "automl-classification-$randomString" }
-if (-not $ModelName)     { $ModelName     = "loan-approval-$randomString" }
+if (-not $ParentJobName) { $ParentJobName = "automl-classification-$suffix" }
+if (-not $ModelName)     { $ModelName     = "loan-approval-$suffix" }
 
 Write-Host "Looking up AutoML job: $ParentJobName"
 

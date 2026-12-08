@@ -1,13 +1,13 @@
 param (
-    [string]$randomString
+    [string]$suffix
 )
 
-if (-not $randomString) {
+if (-not $suffix) {
     Write-Host "Enter the random number of Azure Resource Group name (e.g., rg-azureml-xxxx enter xxxx)" -ForegroundColor Yellow
-    $randomString = Read-Host "randomString"
+    $suffix = Read-Host "suffix"
 }
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $dateCreated = (Get-Date).ToString("yyyyMMdd")
 $Tags = @(
     "env=demo"
@@ -18,7 +18,7 @@ $Workspace = "ws-$Project"
 $Size = "Standard_F4s_v2"
 
 az ml compute create `
-  --name ci-demo$randomString `
+  --name ci-demo$suffix `
   --type ComputeInstance `
   --resource-group $ResourceGroup `
   --workspace-name $Workspace `

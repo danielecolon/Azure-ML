@@ -1,6 +1,6 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$randomString,
+    [string]$suffix,
 
     [string]$RegistryModelName = "loan-approval",
     [string]$RegistryModelVersion,
@@ -16,12 +16,12 @@ param(
 ## PROD never sees the DEV workspace - it only uses what was promoted to the registry.
 ## NOTE: an online deployment is billed for every hour it exists - run remove-aml-governance.ps1 when finished.
 
-$Project = "azureml-$randomString"
+$Project = "azureml-$suffix"
 $ResourceGroup = "rg-$Project"
 $Workspace = "ws-$Project-$Environment"
-$Registry = "reg-ml-$randomString"   # registry names may not contain "azureml", "azure" or "microsoft"
+$Registry = "reg-ml-$suffix"   # registry names may not contain "azureml", "azure" or "microsoft"
 
-if (-not $EndpointName) { $EndpointName = "loan-$randomString-$Environment" }
+if (-not $EndpointName) { $EndpointName = "loan-$suffix-$Environment" }
 
 # 1. Resolve the model version in the registry
 if (-not $RegistryModelVersion) {
@@ -32,7 +32,7 @@ if (-not $RegistryModelVersion) {
         --query version -o tsv 2>$null
 
     if ([string]::IsNullOrWhiteSpace($RegistryModelVersion)) {
-        throw "Model '$RegistryModelName' not found in registry $Registry. Run .\share-aml-assets.ps1 $randomString first."
+        throw "Model '$RegistryModelName' not found in registry $Registry. Run .\share-aml-assets.ps1 $suffix first."
     }
 }
 
